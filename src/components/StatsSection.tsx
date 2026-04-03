@@ -1,15 +1,18 @@
 import { motion } from "framer-motion";
-
-const stats = [
-  { value: "12+", label: "Anos de Experiência" },
-  { value: "11", label: "Anos no Mercado Financeiro" },
-  { value: "3", label: "Projetos de M&A" },
-  { value: "140", label: "Usuários Gerenciados" },
-  { value: "7", label: "Certificações" },
-  { value: "7", label: "Profissionais na Equipe" },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const StatsSection = () => {
+  const { t } = useLanguage();
+
+  const stats = [
+    { value: "12+", label: t("Anos de Experiência", "Years of Experience") },
+    { value: "11", label: t("Anos no Mercado Financeiro", "Years in Financial Market") },
+    { value: "3", label: t("Projetos de M&A", "M&A Projects") },
+    { value: "140", label: t("Usuários Gerenciados", "Managed Users") },
+    { value: "7", label: t("Certificações", "Certifications") },
+    { value: "7", label: t("Profissionais na Equipe", "Team Members") },
+  ];
+
   return (
     <section className="py-16 px-6">
       <div className="max-w-6xl mx-auto">
@@ -23,9 +26,7 @@ const StatsSection = () => {
               transition={{ delay: i * 0.08 }}
               className="text-center p-5 rounded-2xl border border-border bg-card"
             >
-              <div className="text-3xl md:text-4xl font-bold font-heading text-gradient mb-1">
-                {s.value}
-              </div>
+              <div className="text-3xl md:text-4xl font-bold font-heading text-gradient mb-1">{s.value}</div>
               <div className="text-xs text-muted-foreground leading-tight">{s.label}</div>
             </motion.div>
           ))}
