@@ -79,7 +79,21 @@ const HeroSection = () => {
           </span>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1 }} className="mt-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.55 }}
+          className="flex flex-wrap justify-center gap-3 mb-10"
+        >
+          <a href="/cv/CV_Patrik_Lemos_PT.docx" download className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 transition-colors">
+            <Download className="w-4 h-4" />
+            {t("Baixar CV (PT)", "Download CV (PT)")}
+          </a>
+          <a href="/cv/CV_Patrik_Lemos_EN.docx" download className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-primary/30 text-primary font-medium text-sm hover:bg-primary/10 transition-colors">
+            <Download className="w-4 h-4" />
+            {t("Baixar CV (EN)", "Download CV (EN)")}
+          </a>
+        </motion.div>
+
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1 }} className="mt-8">
           <a href="#skills" className="inline-flex flex-col items-center gap-2 text-muted-foreground/50 hover:text-primary transition-colors">
             <span className="text-xs uppercase tracking-widest">{t("Explorar", "Explore")}</span>
             <div className="w-px h-8 bg-gradient-to-b from-primary/50 to-transparent" />
