@@ -1,0 +1,114 @@
+import { motion } from "framer-motion";
+import { Award, GraduationCap, Globe } from "lucide-react";
+
+const certs = [
+  { name: "AWS Cloud Practitioner", year: "2023" },
+  { name: "CompTIA Security+", year: "2022" },
+  { name: "CompTIA Network+", year: "2020" },
+  { name: "Ubiquiti Enterprise Wireless Admin", year: "2019" },
+  { name: "KET – Cambridge English", year: "2017" },
+  { name: "ITIL V3 Foundation", year: "2016" },
+  { name: "MTA – Networking Fundamentals", year: "2016" },
+];
+
+const languages = [
+  { lang: "Português", level: "Nativo", pct: 100 },
+  { lang: "Inglês", level: "Avançado", pct: 85 },
+  { lang: "Espanhol", level: "Básico", pct: 30 },
+];
+
+const CertificationsSection = () => {
+  return (
+    <section id="certifications" className="py-24 px-6">
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-16"
+        >
+          <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
+            Certificações & <span className="text-gradient">Formação</span>
+          </h2>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-2 gap-10">
+          {/* Certifications */}
+          <div>
+            <div className="flex items-center gap-3 mb-6">
+              <Award className="w-5 h-5 text-primary" />
+              <h3 className="text-lg font-semibold font-heading">Certificações</h3>
+            </div>
+            <div className="space-y-3">
+              {certs.map((c, i) => (
+                <motion.div
+                  key={c.name}
+                  initial={{ opacity: 0, x: -15 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.06 }}
+                  className="flex items-center justify-between p-4 rounded-xl border border-border bg-card hover:border-primary/20 transition-colors"
+                >
+                  <span className="text-sm font-medium">{c.name}</span>
+                  <span className="text-xs text-muted-foreground bg-secondary px-2.5 py-1 rounded-full">{c.year}</span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-10">
+            {/* Education */}
+            <div>
+              <div className="flex items-center gap-3 mb-6">
+                <GraduationCap className="w-5 h-5 text-primary" />
+                <h3 className="text-lg font-semibold font-heading">Formação</h3>
+              </div>
+              <div className="p-5 rounded-xl border border-border bg-card">
+                <h4 className="font-medium">Redes de Computadores</h4>
+                <p className="text-sm text-muted-foreground">FIAP – São Paulo, SP • 2013–2014</p>
+              </div>
+              <div className="mt-3 p-5 rounded-xl border border-border bg-card">
+                <h4 className="font-medium text-sm text-muted-foreground mb-2">Cursos Complementares</h4>
+                <ul className="space-y-1 text-sm text-muted-foreground">
+                  <li>• CCNA Routing & Switching – SHIFT/FIAP</li>
+                  <li>• Cabeamento Estruturado – IMPACTA</li>
+                  <li>• Conceitos e Infraestrutura de Redes – IMPACTA</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Languages */}
+            <div>
+              <div className="flex items-center gap-3 mb-6">
+                <Globe className="w-5 h-5 text-primary" />
+                <h3 className="text-lg font-semibold font-heading">Idiomas</h3>
+              </div>
+              <div className="space-y-4">
+                {languages.map((l) => (
+                  <div key={l.lang}>
+                    <div className="flex justify-between text-sm mb-1.5">
+                      <span className="font-medium">{l.lang}</span>
+                      <span className="text-muted-foreground">{l.level}</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-secondary overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${l.pct}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1, ease: "easeOut" }}
+                        className="h-full rounded-full"
+                        style={{ backgroundImage: "var(--gradient-primary)" }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default CertificationsSection;
