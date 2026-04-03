@@ -1,13 +1,16 @@
 import { useState, useEffect } from "react";
-
-const links = [
-  { label: "Skills", href: "#skills" },
-  { label: "Experiência", href: "#experience" },
-  { label: "Certificações", href: "#certifications" },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
+import LanguageToggle from "./LanguageToggle";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
+  const { t } = useLanguage();
+
+  const links = [
+    { label: "Skills", href: "#skills" },
+    { label: t("Experiência", "Experience"), href: "#experience" },
+    { label: t("Certificações", "Certifications"), href: "#certifications" },
+  ];
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -27,7 +30,7 @@ const Navbar = () => {
         <a href="#" className="font-heading font-bold text-lg">
           P<span className="text-primary">L</span>
         </a>
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4">
           {links.map((l) => (
             <a
               key={l.href}
@@ -37,12 +40,13 @@ const Navbar = () => {
               {l.label}
             </a>
           ))}
+          <LanguageToggle />
           <a
             href="mailto:patrik_lemos@hotmail.com"
             className="text-sm px-4 py-2 rounded-lg text-primary-foreground font-medium transition-all hover:opacity-90"
             style={{ backgroundImage: "var(--gradient-primary)" }}
           >
-            Contato
+            {t("Contato", "Contact")}
           </a>
         </div>
       </div>

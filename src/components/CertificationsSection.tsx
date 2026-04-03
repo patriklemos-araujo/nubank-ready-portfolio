@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Award, GraduationCap, Globe } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const certs = [
   { name: "AWS Cloud Practitioner", year: "2023" },
@@ -11,33 +12,29 @@ const certs = [
   { name: "MTA – Networking Fundamentals", year: "2016" },
 ];
 
-const languages = [
-  { lang: "Português", level: "Nativo", pct: 100 },
-  { lang: "Inglês", level: "Avançado", pct: 85 },
-  { lang: "Espanhol", level: "Básico", pct: 30 },
-];
-
 const CertificationsSection = () => {
+  const { t } = useLanguage();
+
+  const languages = [
+    { lang: t("Português", "Portuguese"), level: t("Nativo", "Native"), pct: 100 },
+    { lang: t("Inglês", "English"), level: t("Avançado", "Advanced"), pct: 85 },
+    { lang: t("Espanhol", "Spanish"), level: t("Básico", "Basic"), pct: 30 },
+  ];
+
   return (
     <section id="certifications" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-16">
           <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
-            Certificações & <span className="text-gradient">Formação</span>
+            {t("Certificações &", "Certifications &")} <span className="text-gradient">{t("Formação", "Education")}</span>
           </h2>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-10">
-          {/* Certifications */}
           <div>
             <div className="flex items-center gap-3 mb-6">
               <Award className="w-5 h-5 text-primary" />
-              <h3 className="text-lg font-semibold font-heading">Certificações</h3>
+              <h3 className="text-lg font-semibold font-heading">{t("Certificações", "Certifications")}</h3>
             </div>
             <div className="space-y-3">
               {certs.map((c, i) => (
@@ -57,31 +54,29 @@ const CertificationsSection = () => {
           </div>
 
           <div className="space-y-10">
-            {/* Education */}
             <div>
               <div className="flex items-center gap-3 mb-6">
                 <GraduationCap className="w-5 h-5 text-primary" />
-                <h3 className="text-lg font-semibold font-heading">Formação</h3>
+                <h3 className="text-lg font-semibold font-heading">{t("Formação", "Education")}</h3>
               </div>
               <div className="p-5 rounded-xl border border-border bg-card">
-                <h4 className="font-medium">Redes de Computadores</h4>
+                <h4 className="font-medium">{t("Redes de Computadores", "Computer Networking")}</h4>
                 <p className="text-sm text-muted-foreground">FIAP – São Paulo, SP • 2013–2014</p>
               </div>
               <div className="mt-3 p-5 rounded-xl border border-border bg-card">
-                <h4 className="font-medium text-sm text-muted-foreground mb-2">Cursos Complementares</h4>
+                <h4 className="font-medium text-sm text-muted-foreground mb-2">{t("Cursos Complementares", "Additional Courses")}</h4>
                 <ul className="space-y-1 text-sm text-muted-foreground">
                   <li>• CCNA Routing & Switching – SHIFT/FIAP</li>
-                  <li>• Cabeamento Estruturado – IMPACTA</li>
-                  <li>• Conceitos e Infraestrutura de Redes – IMPACTA</li>
+                  <li>• {t("Cabeamento Estruturado", "Structured Cabling")} – IMPACTA</li>
+                  <li>• {t("Conceitos e Infraestrutura de Redes", "Network Concepts & Infrastructure")} – IMPACTA</li>
                 </ul>
               </div>
             </div>
 
-            {/* Languages */}
             <div>
               <div className="flex items-center gap-3 mb-6">
                 <Globe className="w-5 h-5 text-primary" />
-                <h3 className="text-lg font-semibold font-heading">Idiomas</h3>
+                <h3 className="text-lg font-semibold font-heading">{t("Idiomas", "Languages")}</h3>
               </div>
               <div className="space-y-4">
                 {languages.map((l) => (

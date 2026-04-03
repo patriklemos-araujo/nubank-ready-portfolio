@@ -1,60 +1,61 @@
 import { motion } from "framer-motion";
 import { Network, Shield, Cloud, Monitor, Users, Wrench } from "lucide-react";
-
-const skillCategories = [
-  {
-    icon: Network,
-    title: "Redes & Conectividade",
-    skills: ["Routing & Switching", "SD-WAN", "Wireless (Aruba, Ubiquiti)", "Firewalls", "VPNs", "Load Balancers", "Cabeamento Estruturado"],
-    highlight: true,
-  },
-  {
-    icon: Shield,
-    title: "Segurança",
-    skills: ["Cybersegurança", "Pentest", "Phishing Test", "Patch Management", "DR Test", "Controles de Acesso"],
-    highlight: true,
-  },
-  {
-    icon: Cloud,
-    title: "Cloud & Servidores",
-    skills: ["Azure", "AWS (Data Lake)", "Windows Server", "Virtualização", "DRP", "Alta Disponibilidade"],
-    highlight: true,
-  },
-  {
-    icon: Monitor,
-    title: "Produtividade",
-    skills: ["Office 365", "Exchange Online", "SharePoint", "Migração Tenant-to-Tenant", "Microsoft Copilot"],
-    highlight: false,
-  },
-  {
-    icon: Users,
-    title: "Gestão & Liderança",
-    skills: ["Equipes Multidisciplinares", "Orçamento de TI", "Gestão de Fornecedores", "Projetos M&A", "Apresentação para Board"],
-    highlight: false,
-  },
-  {
-    icon: Wrench,
-    title: "Automação & Monitoramento",
-    skills: ["ITIL V3", "Monitoramento de Firewall", "Suporte N1/N2/N3", "Gestão de Projetos"],
-    highlight: false,
-  },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const SkillsSection = () => {
+  const { t } = useLanguage();
+
+  const skillCategories = [
+    {
+      icon: Network,
+      title: t("Redes & Conectividade", "Networking & Connectivity"),
+      skills: ["Routing & Switching", "SD-WAN", "Wireless (Aruba, Ubiquiti)", "Firewalls", "VPNs", "Load Balancers", t("Cabeamento Estruturado", "Structured Cabling")],
+      highlight: true,
+    },
+    {
+      icon: Shield,
+      title: t("Segurança", "Security"),
+      skills: [t("Cybersegurança", "Cybersecurity"), "Pentest", "Phishing Test", "Patch Management", "DR Test", t("Controles de Acesso", "Access Controls")],
+      highlight: true,
+    },
+    {
+      icon: Cloud,
+      title: "Cloud & Servers",
+      skills: ["Azure", "AWS (Data Lake)", "Windows Server", t("Virtualização", "Virtualization"), "DRP", t("Alta Disponibilidade", "High Availability")],
+      highlight: true,
+    },
+    {
+      icon: Monitor,
+      title: t("Produtividade", "Productivity"),
+      skills: ["Office 365", "Exchange Online", "SharePoint", t("Migração Tenant-to-Tenant", "Tenant-to-Tenant Migration"), "Microsoft Copilot"],
+      highlight: false,
+    },
+    {
+      icon: Users,
+      title: t("Gestão & Liderança", "Management & Leadership"),
+      skills: [t("Equipes Multidisciplinares", "Multidisciplinary Teams"), t("Orçamento de TI", "IT Budget"), t("Gestão de Fornecedores", "Vendor Management"), t("Projetos M&A", "M&A Projects"), t("Apresentação para Board", "Board Presentations")],
+      highlight: false,
+    },
+    {
+      icon: Wrench,
+      title: t("Automação & Monitoramento", "Automation & Monitoring"),
+      skills: ["ITIL V3", t("Monitoramento de Firewall", "Firewall Monitoring"), t("Suporte N1/N2/N3", "L1/L2/L3 Support"), t("Gestão de Projetos", "Project Management")],
+      highlight: false,
+    },
+  ];
+
   return (
     <section id="skills" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-16">
           <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
-            Competências <span className="text-gradient">Técnicas</span>
+            {t("Competências", "Technical")} <span className="text-gradient">{t("Técnicas", "Skills")}</span>
           </h2>
           <p className="text-muted-foreground max-w-xl">
-            Stack alinhada com ambientes corporativos de alta disponibilidade e segurança.
+            {t(
+              "Stack alinhada com ambientes corporativos de alta disponibilidade e segurança.",
+              "Stack aligned with high-availability and security-focused corporate environments."
+            )}
           </p>
         </motion.div>
 
@@ -83,9 +84,7 @@ const SkillsSection = () => {
               <h3 className="text-lg font-semibold font-heading mb-3">{cat.title}</h3>
               <div className="flex flex-wrap gap-2">
                 {cat.skills.map((s) => (
-                  <span key={s} className="text-xs px-2.5 py-1 rounded-md bg-secondary text-muted-foreground">
-                    {s}
-                  </span>
+                  <span key={s} className="text-xs px-2.5 py-1 rounded-md bg-secondary text-muted-foreground">{s}</span>
                 ))}
               </div>
             </motion.div>
