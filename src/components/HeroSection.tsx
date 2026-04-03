@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Mail, Linkedin, MapPin, Phone } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import profilePhoto from "@/assets/profile-photo.png";
 
 const HeroSection = () => {
   const { t } = useLanguage();
