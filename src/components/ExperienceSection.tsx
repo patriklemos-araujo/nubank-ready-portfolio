@@ -1,145 +1,225 @@
 import { motion } from "framer-motion";
-import { Building2, TrendingUp } from "lucide-react";
+import { Building2, Key } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const ExperienceSection = () => {
   const { t } = useLanguage();
 
-  const experiences = [
+  const companies = [
     {
-      role: t("Coordenador de TI / Head de Tecnologia", "IT Coordinator / Head of Technology"),
-      company: "Jive Investments (JiveMauá)",
-      period: t("Jan/2025 – Presente", "Jan/2025 – Present"),
-      highlights: [
-        t("Liderança de equipe multidisciplinar de 7 profissionais", "Leadership of a 7-member multidisciplinary team"),
-        t("Gestão de orçamento de tecnologia (pessoas + G&A)", "Technology budget management (people + G&A)"),
-        t("Apresentação de resultados e cybersegurança diretamente aos sócios", "Presenting results and cybersecurity directly to partners"),
-        t("Escopo: 140 usuários | 3 CPDs | 2 clouds (Azure + AWS) | 2 firewalls | 7 servidores", "Scope: 140 users | 3 data centers | 2 clouds (Azure + AWS) | 2 firewalls | 7 servers"),
+      name: "Jive Investments",
+      nameDetail: t("(JiveMauá)", "(JiveMauá)"),
+      duration: t("3 anos e 3 meses", "3 years & 3 months"),
+      roles: [
+        {
+          role: t("Coordenador de TI / Head de Tecnologia", "IT Coordinator / Head of Technology"),
+          period: t("Jan/2025 – Presente", "Jan/2025 – Present"),
+          keyProject: null,
+          highlights: [
+            t(
+              "Assumiu toda a área de tech: suporte, infra, segurança, dev e engenharia de dados",
+              "Took full ownership of tech: support, infra, security, dev & data engineering"
+            ),
+            t("Liderança de equipe multidisciplinar de 6 profissionais", "Led a 6-member multidisciplinary team"),
+            t(
+              "Gestão de orçamento de TI (headcount + G&A) com foco em eficiência de custos",
+              "IT budget management (headcount + G&A) focused on cost efficiency"
+            ),
+            t(
+              "Resultados e postura de cybersegurança apresentados diretamente aos sócios",
+              "Results and cybersecurity posture presented directly to the partners"
+            ),
+            t(
+              "Escopo: 140 usuários · 3 CPDs · 2 clouds (Azure + AWS) · 13 fornecedores · 4 aplicações web internas",
+              "Scope: 140 users · 3 data centers · 2 clouds (Azure + AWS) · 13 vendors · 4 internal web apps"
+            ),
+          ],
+        },
+        {
+          role: t("Coordenador de Infraestrutura", "Infrastructure Coordinator"),
+          period: t("Jun/2023 – Dez/2024", "Jun/2023 – Dec/2024"),
+          keyProject: null,
+          highlights: [
+            t(
+              "Gestão de equipe de 4 profissionais (suporte, infra e segurança)",
+              "Managed a team of 4 (support, infra and security)"
+            ),
+            t("Administração de ambiente de alta disponibilidade", "High-availability environment administration"),
+            t(
+              "Gestão de recursos cloud (AWS e Azure) e relacionamento com fornecedores",
+              "Cloud resource management (AWS & Azure) and vendor relations"
+            ),
+          ],
+        },
+        {
+          role: t("Analista de Infraestrutura Sênior", "Senior Infrastructure Analyst"),
+          period: t("Jan/2023 – Jun/2023", "Jan/2023 – Jun/2023"),
+          keyProject: t(
+            "Integração pós-M&A JiveMauá — migração tenant-to-tenant Office 365 e consolidação de redes, servidores e cloud",
+            "Post-M&A JiveMauá integration — Office 365 tenant-to-tenant migration and consolidation of networks, servers & cloud"
+          ),
+          highlights: [
+            t(
+              "Promovido a Coordenador em apenas 4 meses após entrega do projeto",
+              "Promoted to Coordinator in just 4 months after project delivery"
+            ),
+          ],
+        },
       ],
-      promoted: false,
     },
     {
-      role: t("Coordenador de Infraestrutura", "Infrastructure Coordinator"),
-      company: "Jive Investments (JiveMauá)",
-      period: t("Jun/2023 – Dez/2024", "Jun/2023 – Dec/2024"),
-      highlights: [
-        t("Gestão de equipe de 4 pessoas (suporte, infra e segurança)", "Team management of 4 (support, infra and security)"),
-        t("Administração de ambiente de alta disponibilidade", "High-availability environment administration"),
-        t("Gestão de recursos Cloud (AWS e Azure)", "Cloud resource management (AWS and Azure)"),
+      name: "NEO Investimentos",
+      nameDetail: "",
+      duration: t("~9 anos", "~9 years"),
+      roles: [
+        {
+          role: t("Especialista / Gerente de Infraestrutura", "Infrastructure Specialist / Manager"),
+          period: "2022 – Jan/2023",
+          keyProject: t(
+            "Criação de holding — cada fundo tornou-se empresa independente com infraestrutura e tenant Office 365 próprios",
+            "Holding creation — each fund became an independent entity with its own infrastructure and Office 365 tenant"
+          ),
+          highlights: [
+            t(
+              "Responsável por toda operação de TI: suporte, infra e segurança",
+              "Responsible for the full IT operation: support, infra and security"
+            ),
+          ],
+        },
+        {
+          role: t("Analista de Infraestrutura Sênior", "Senior Infrastructure Analyst"),
+          period: "2020 – 2022",
+          keyProject: t(
+            "Integração de infraestrutura pós-aquisição de asset management",
+            "Infrastructure integration following asset management acquisition"
+          ),
+          highlights: [
+            t(
+              "Gerenciamento de servidores, switches L2/L3, firewalls e VPNs",
+              "Management of servers, L2/L3 switches, firewalls and VPNs"
+            ),
+            t(
+              "Segurança: DR Test, Pentest, Phishing Simulation, Patch Management",
+              "Security: DR Test, Pentest, Phishing Simulation, Patch Management"
+            ),
+          ],
+        },
+        {
+          role: t("Analista de Infraestrutura e Suporte II", "Infrastructure & Support Analyst II"),
+          period: t("~2015 – 2020", "~2015 – 2020"),
+          keyProject: t(
+            "Migração Exchange On-Premises → Office 365 + refresh completo de infraestrutura (Firewall, Switches Core e Acesso)",
+            "Exchange On-Premises → Office 365 migration + full infrastructure refresh (Firewall, Core & Access Switches)"
+          ),
+          highlights: [
+            t(
+              "Administração de Office 365, monitoramento de firewall, suporte N1/N2/N3",
+              "Office 365 administration, firewall monitoring, L1/L2/L3 support"
+            ),
+          ],
+        },
+        {
+          role: t("Estagiário de Infraestrutura", "Infrastructure Intern"),
+          period: t("2014 (~10 meses)", "2014 (~10 months)"),
+          keyProject: null,
+          highlights: [
+            t("Primeiro contato com o mercado financeiro", "First contact with the financial market"),
+            t(
+              "Efetivado como Analista II diretamente após o estágio",
+              "Hired as Analyst II directly after the internship"
+            ),
+          ],
+        },
       ],
-      promoted: false,
-    },
-    {
-      role: t("Analista de Infraestrutura Sênior", "Senior Infrastructure Analyst"),
-      company: "Jive Investments",
-      period: t("Jan/2023 – Jun/2023", "Jan/2023 – Jun/2023"),
-      highlights: [
-        t("Promovido a Coordenador em apenas 4 meses", "Promoted to Coordinator in just 4 months"),
-        t("Integração completa pós-aquisição JiveMauá — migração tenant-to-tenant Office 365", "Full post-acquisition JiveMauá integration — Office 365 tenant-to-tenant migration"),
-        t("Consolidação de redes, servidores e serviços cloud", "Consolidation of networks, servers and cloud services"),
-      ],
-      promoted: true,
-    },
-    {
-      role: t("Especialista / Gerente de Infraestrutura", "Infrastructure Specialist / Manager"),
-      company: "NEO Investimentos",
-      period: "2022 – Jan/2023",
-      highlights: [
-        t("Criação de holding — cada fundo virou empresa independente", "Holding creation — each fund became an independent company"),
-        t("Criação de infraestruturas separadas com novos tenants Office 365", "Creation of separate infrastructures with new Office 365 tenants"),
-      ],
-      promoted: false,
-    },
-    {
-      role: t("Analista de Infraestrutura Sênior", "Senior Infrastructure Analyst"),
-      company: "NEO Investimentos",
-      period: "2020 – 2022",
-      highlights: [
-        t("Integração de infraestrutura pós-aquisição de asset management", "Post-acquisition infrastructure integration of asset management"),
-        t("Segurança: DR Test, Pentest, Phishing Test, Patch Management", "Security: DR Test, Pentest, Phishing Test, Patch Management"),
-        t("Gestão de ambiente DRP em Azure", "DRP environment management in Azure"),
-      ],
-      promoted: false,
-    },
-    {
-      role: t("Analista de Infraestrutura e Suporte II", "Infrastructure & Support Analyst II"),
-      company: "NEO Investimentos",
-      period: "~2015 – 2020",
-      highlights: [
-        t("Migração Exchange On-Premises → Office 365", "Exchange On-Premises → Office 365 migration"),
-        t("Refresh completo de infraestrutura: Firewall, Switches Core e de Acesso", "Full infrastructure refresh: Firewall, Core & Access Switches"),
-      ],
-      promoted: false,
-    },
-    {
-      role: t("Estagiário de Infraestrutura", "Infrastructure Intern"),
-      company: "NEO Investimentos",
-      period: t("2014 (~10 meses)", "2014 (~10 months)"),
-      highlights: [
-        t("Primeiro contato com mercado financeiro", "First contact with the financial market"),
-        t("Efetivado como Analista II após estágio", "Hired as Analyst II after internship"),
-      ],
-      promoted: true,
     },
   ];
 
   return (
     <section id="experience" className="py-24 px-6">
       <div className="max-w-4xl mx-auto">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-16"
+        >
           <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
             {t("Experiência", "Professional")} <span className="text-gradient">{t("Profissional", "Experience")}</span>
           </h2>
           <p className="text-muted-foreground max-w-xl">
             {t(
-              "+12 anos de trajetória, 11 no mercado financeiro. Carreira iniciada aos 14 anos.",
-              "+12 years of career, 11 in the financial market. Career started at age 14."
+              "+12 anos de trajetória em TI, com 11 anos no mercado financeiro desde 2014.",
+              "+12 years in IT, with 11 years in the financial market since 2014."
             )}
           </p>
         </motion.div>
 
-        <div className="relative">
-          <div className="absolute left-4 md:left-6 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-primary/30 to-transparent" />
-          <div className="space-y-8">
-            {experiences.map((exp, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="relative pl-12 md:pl-16"
-              >
-                <div className="absolute left-2.5 md:left-4.5 top-2 w-3 h-3 rounded-full bg-primary ring-4 ring-background" />
-                <div className="p-5 rounded-xl border border-border bg-card hover:border-primary/20 transition-colors">
-                  <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
-                    <div>
-                      <h3 className="font-semibold font-heading text-foreground">{exp.role}</h3>
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <Building2 className="w-3.5 h-3.5" />
-                        {exp.company}
+        <div className="space-y-14">
+          {companies.map((company, ci) => (
+            <motion.div
+              key={company.name}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: ci * 0.1 }}
+            >
+              {/* Company header */}
+              <div className="flex items-center gap-3 mb-6">
+                <Building2 className="w-5 h-5 text-primary shrink-0" />
+                <h3 className="font-semibold font-heading text-base">
+                  {company.name}{" "}
+                  <span className="text-muted-foreground font-normal">{company.nameDetail}</span>
+                </h3>
+                <div className="flex-1 h-px bg-border" />
+                <span className="text-xs text-primary bg-primary/10 px-3 py-1 rounded-full whitespace-nowrap font-medium">
+                  {company.duration}
+                </span>
+              </div>
+
+              {/* Roles timeline */}
+              <div className="relative">
+                <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-primary/50 via-primary/20 to-transparent" />
+                <div className="space-y-4">
+                  {company.roles.map((role, ri) => (
+                    <motion.div
+                      key={ri}
+                      initial={{ opacity: 0, x: -15 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: ci * 0.1 + ri * 0.07 }}
+                      className="relative pl-12"
+                    >
+                      <div className="absolute left-2.5 top-3 w-3 h-3 rounded-full bg-primary ring-4 ring-background" />
+                      <div className="p-5 rounded-xl border border-border bg-card hover:border-primary/20 transition-colors">
+                        <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
+                          <h4 className="font-semibold font-heading text-foreground">{role.role}</h4>
+                          <span className="text-xs text-muted-foreground bg-secondary px-3 py-1 rounded-full whitespace-nowrap">
+                            {role.period}
+                          </span>
+                        </div>
+
+                        {role.keyProject && (
+                          <div className="flex gap-2 p-3 rounded-lg bg-primary/5 border border-primary/15 mb-3">
+                            <Key className="w-3.5 h-3.5 text-primary mt-0.5 shrink-0" />
+                            <span className="text-xs text-primary/80 leading-relaxed">{role.keyProject}</span>
+                          </div>
+                        )}
+
+                        <ul className="space-y-1.5">
+                          {role.highlights.map((h, hi) => (
+                            <li key={hi} className="text-sm text-muted-foreground flex items-start gap-2">
+                              <span className="w-1 h-1 rounded-full bg-primary mt-2 shrink-0" />
+                              {h}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                    </div>
-                    <span className="text-xs text-muted-foreground bg-secondary px-3 py-1 rounded-full whitespace-nowrap">{exp.period}</span>
-                  </div>
-                  {exp.promoted && (
-                    <div className="inline-flex items-center gap-1.5 text-xs text-primary bg-primary/10 px-2.5 py-1 rounded-full mb-3">
-                      <TrendingUp className="w-3 h-3" />
-                      {t("Promoção", "Promotion")}
-                    </div>
-                  )}
-                  <ul className="space-y-1.5">
-                    {exp.highlights.map((h, j) => (
-                      <li key={j} className="text-sm text-muted-foreground flex items-start gap-2">
-                        <span className="w-1 h-1 rounded-full bg-primary mt-2 shrink-0" />
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
+                    </motion.div>
+                  ))}
                 </div>
-              </motion.div>
-            ))}
-          </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

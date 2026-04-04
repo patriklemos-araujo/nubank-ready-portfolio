@@ -1,29 +1,21 @@
-import { LanguageProvider, useLanguage } from "@/contexts/LanguageContext";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import StatsSection from "@/components/StatsSection";
 import SkillsSection from "@/components/SkillsSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import CertificationsSection from "@/components/CertificationsSection";
+import Footer from "@/components/Footer";
 
-const PageContent = () => {
-  const { t } = useLanguage();
-  return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <HeroSection />
-      <StatsSection />
-      <SkillsSection />
-      <ExperienceSection />
-      <CertificationsSection />
-      <footer className="py-12 px-6 border-t border-border">
-        <div className="max-w-6xl mx-auto text-center text-sm text-muted-foreground">
-          © 2025 Patrik Lemos. {t("Todos os direitos reservados.", "All rights reserved.")}
-        </div>
-      </footer>
-    </div>
-  );
-};
+const PageContent = () => (
+  <div className="min-h-screen bg-background">
+    <Navbar />
+    <HeroSection />
+    <SkillsSection />
+    <ExperienceSection />
+    <CertificationsSection />
+    <Footer />
+  </div>
+);
 
 const Index = () => (
   <LanguageProvider>

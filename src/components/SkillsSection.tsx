@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Network, Shield, Cloud, Monitor, Users, Wrench } from "lucide-react";
+import { Network, Shield, Cloud, Monitor, Users, GitBranch } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const SkillsSection = () => {
@@ -9,37 +9,79 @@ const SkillsSection = () => {
     {
       icon: Network,
       title: t("Redes & Conectividade", "Networking & Connectivity"),
-      skills: ["Routing & Switching", "SD-WAN", "Wireless (Aruba, Ubiquiti)", "Firewalls", "VPNs", "Load Balancers", t("Cabeamento Estruturado", "Structured Cabling")],
+      skills: [
+        "Routing & Switching",
+        t("Wireless (Aruba/Ubiquiti)", "Wireless (Aruba/Ubiquiti)"),
+        "Firewalls",
+        "VPNs",
+        "Switches L2/L3",
+        t("Segmentação de Redes", "Network Segmentation"),
+      ],
       highlight: true,
     },
     {
       icon: Shield,
       title: t("Segurança", "Security"),
-      skills: [t("Cybersegurança", "Cybersecurity"), "Pentest", "Phishing Test", "Patch Management", "DR Test", t("Controles de Acesso", "Access Controls")],
+      skills: [
+        t("Cybersegurança", "Cybersecurity"),
+        "Pentest",
+        "Phishing Simulation",
+        t("Controles de Acesso", "Access Controls"),
+        t("Manuais e Políticas", "Security Policies"),
+        t("Treinamento de Conscientização", "Awareness Training"),
+      ],
       highlight: true,
     },
     {
       icon: Cloud,
       title: "Cloud & Servers",
-      skills: ["Azure", "AWS (Data Lake)", "Windows Server", t("Virtualização", "Virtualization"), "DRP", t("Alta Disponibilidade", "High Availability")],
+      skills: [
+        "Azure",
+        "AWS (Data Lake)",
+        "Windows Server",
+        t("Virtualização", "Virtualization"),
+        t("Alta Disponibilidade", "High Availability"),
+        t("Monitoramento", "Monitoring"),
+      ],
       highlight: true,
     },
     {
       icon: Monitor,
       title: t("Produtividade", "Productivity"),
-      skills: ["Office 365", "Exchange Online", "SharePoint", t("Migração Tenant-to-Tenant", "Tenant-to-Tenant Migration"), "Microsoft Copilot"],
+      skills: [
+        "Office 365",
+        "Exchange Online",
+        "SharePoint",
+        t("Migração Tenant-to-Tenant", "Tenant-to-Tenant Migration"),
+        "Microsoft Teams",
+        "Azure AD / Entra ID",
+      ],
       highlight: false,
     },
     {
       icon: Users,
       title: t("Gestão & Liderança", "Management & Leadership"),
-      skills: [t("Equipes Multidisciplinares", "Multidisciplinary Teams"), t("Orçamento de TI", "IT Budget"), t("Gestão de Fornecedores", "Vendor Management"), t("Projetos M&A", "M&A Projects"), t("Apresentação para Board", "Board Presentations")],
+      skills: [
+        t("Equipes Multidisciplinares", "Multidisciplinary Teams"),
+        t("Orçamento de TI", "IT Budget"),
+        t("Gestão de Fornecedores", "Vendor Management"),
+        t("Projetos M&A", "M&A Projects"),
+        t("Apresentação para Board", "Board Presentations"),
+        t("Liderança Dev & Data", "Dev & Data Leadership"),
+      ],
       highlight: false,
     },
     {
-      icon: Wrench,
-      title: t("Automação & Monitoramento", "Automation & Monitoring"),
-      skills: ["ITIL V3", t("Monitoramento de Firewall", "Firewall Monitoring"), t("Suporte N1/N2/N3", "L1/L2/L3 Support"), t("Gestão de Projetos", "Project Management")],
+      icon: GitBranch,
+      title: t("DevOps & Evolução Técnica", "DevOps & Technical Growth"),
+      skills: [
+        "Infrastructure as Code (IaC)",
+        t("Conceitos DevOps", "DevOps Concepts"),
+        "CI/CD",
+        t("Automação de Infra", "Infra Automation"),
+        "CloudFormation",
+        "Git",
+      ],
       highlight: false,
     },
   ];
@@ -82,9 +124,15 @@ const SkillsSection = () => {
               )}
               <cat.icon className="w-8 h-8 text-primary mb-4" />
               <h3 className="text-lg font-semibold font-heading mb-3">{cat.title}</h3>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 {cat.skills.map((s) => (
-                  <span key={s} className="text-xs px-2.5 py-1 rounded-md bg-secondary text-muted-foreground">{s}</span>
+                  <span
+                    key={s}
+                    className="text-xs px-2.5 py-1.5 rounded-md bg-secondary text-muted-foreground text-center cursor-default
+                      transition-all duration-200 hover:bg-primary/15 hover:text-primary hover:ring-1 hover:ring-primary/30 leading-tight"
+                  >
+                    {s}
+                  </span>
                 ))}
               </div>
             </motion.div>

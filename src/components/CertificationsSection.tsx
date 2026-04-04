@@ -3,13 +3,48 @@ import { Award, GraduationCap, Globe } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const certs = [
-  { name: "AWS Cloud Practitioner", year: "2023" },
-  { name: "CompTIA Security+", year: "2022" },
-  { name: "CompTIA Network+", year: "2020" },
-  { name: "Ubiquiti Enterprise Wireless Admin", year: "2019" },
-  { name: "KET – Cambridge English", year: "2017" },
-  { name: "ITIL V3 Foundation", year: "2016" },
-  { name: "MTA – Networking Fundamentals", year: "2016" },
+  {
+    name: "AWS Cloud Practitioner",
+    year: "2023",
+    tag: "Cloud",
+    tagClass: "text-blue-400 bg-blue-400/10",
+  },
+  {
+    name: "CompTIA Security+",
+    year: "2022",
+    tag: "Cybersecurity",
+    tagClass: "text-purple-400 bg-purple-400/10",
+  },
+  {
+    name: "CompTIA Network+",
+    year: "2020",
+    tag: "Networking",
+    tagClass: "text-green-400 bg-green-400/10",
+  },
+  {
+    name: "Ubiquiti Enterprise Wireless Admin",
+    year: "2019",
+    tag: "Wireless",
+    tagClass: "text-green-400 bg-green-400/10",
+  },
+  {
+    name: "KET – Cambridge English",
+    year: "2017",
+    tag: "Language",
+    tagClass: "text-amber-400 bg-amber-400/10",
+  },
+  {
+    name: "ITIL V3 Foundation",
+    year: "2016",
+    tag: "IT Management",
+    tagClass: "text-slate-400 bg-slate-400/10",
+  },
+  {
+    name: "MTA – Networking Fundamentals",
+    year: "2016",
+    tag: "Networking",
+    tagClass: "text-green-400 bg-green-400/10",
+  },
 ];
 
 const CertificationsSection = () => {
@@ -24,13 +59,20 @@ const CertificationsSection = () => {
   return (
     <section id="certifications" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-16"
+        >
           <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
-            {t("Certificações &", "Certifications &")} <span className="text-gradient">{t("Formação", "Education")}</span>
+            {t("Certificações &", "Certifications &")}{" "}
+            <span className="text-gradient">{t("Formação", "Education")}</span>
           </h2>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-10">
+          {/* Certifications */}
           <div>
             <div className="flex items-center gap-3 mb-6">
               <Award className="w-5 h-5 text-primary" />
@@ -44,15 +86,23 @@ const CertificationsSection = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.06 }}
-                  className="flex items-center justify-between p-4 rounded-xl border border-border bg-card hover:border-primary/20 transition-colors"
+                  className="flex items-center justify-between p-4 rounded-xl border border-border bg-card hover:border-primary/20 transition-colors gap-3"
                 >
-                  <span className="text-sm font-medium">{c.name}</span>
-                  <span className="text-xs text-muted-foreground bg-secondary px-2.5 py-1 rounded-full">{c.year}</span>
+                  <div className="flex flex-col gap-1 min-w-0">
+                    <span className="text-sm font-medium truncate">{c.name}</span>
+                    <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full w-fit ${c.tagClass}`}>
+                      {c.tag}
+                    </span>
+                  </div>
+                  <span className="text-xs text-muted-foreground bg-secondary px-2.5 py-1 rounded-full shrink-0">
+                    {c.year}
+                  </span>
                 </motion.div>
               ))}
             </div>
           </div>
 
+          {/* Education + Languages */}
           <div className="space-y-10">
             <div>
               <div className="flex items-center gap-3 mb-6">
@@ -64,7 +114,9 @@ const CertificationsSection = () => {
                 <p className="text-sm text-muted-foreground">FIAP – São Paulo, SP • 2013–2014</p>
               </div>
               <div className="mt-3 p-5 rounded-xl border border-border bg-card">
-                <h4 className="font-medium text-sm text-muted-foreground mb-2">{t("Cursos Complementares", "Additional Courses")}</h4>
+                <h4 className="font-medium text-sm text-muted-foreground mb-2">
+                  {t("Cursos Complementares", "Additional Courses")}
+                </h4>
                 <ul className="space-y-1 text-sm text-muted-foreground">
                   <li>• CCNA Routing & Switching – SHIFT/FIAP</li>
                   <li>• {t("Cabeamento Estruturado", "Structured Cabling")} – IMPACTA</li>
