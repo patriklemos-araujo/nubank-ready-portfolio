@@ -1,11 +1,9 @@
 import { motion } from "framer-motion";
-import { Mail, Linkedin, Download, ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { Mail, Linkedin, Download } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const ContactSection = () => {
   const { t } = useLanguage();
-  const [cvOpen, setCvOpen] = useState(false);
 
   return (
     <section id="contact" className="py-24 px-6">
@@ -49,43 +47,17 @@ const ContactSection = () => {
             LinkedIn
           </a>
 
-          {/* CV dropdown */}
-          <div className="relative">
-            <button
-              onClick={() => setCvOpen((prev) => !prev)}
-              className="flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-medium text-primary-foreground transition-all hover:opacity-90"
-              style={{ backgroundImage: "var(--gradient-primary)" }}
-            >
-              <Download className="w-4 h-4" />
-              {t("Download CV", "Download CV")}
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${cvOpen ? "rotate-180" : ""}`} />
-            </button>
-
-            {cvOpen && (
-              <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-44 rounded-xl border border-border bg-card shadow-lg overflow-hidden z-10">
-                <a
-                  href="/cv?lang=pt"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setCvOpen(false)}
-                  className="flex items-center gap-2 px-4 py-2.5 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
-                >
-                  <Download className="w-3.5 h-3.5 text-primary" />
-                  {t("Versão PT", "PT Version")}
-                </a>
-                <a
-                  href="/cv?lang=en"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setCvOpen(false)}
-                  className="flex items-center gap-2 px-4 py-2.5 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
-                >
-                  <Download className="w-3.5 h-3.5 text-primary" />
-                  {t("Versão EN", "EN Version")}
-                </a>
-              </div>
-            )}
-          </div>
+          {/* CV */}
+          <a
+            href="/cv/CV_Patrik_Lemos_EN.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-medium text-primary-foreground transition-all hover:opacity-90"
+            style={{ backgroundImage: "var(--gradient-primary)" }}
+          >
+            <Download className="w-4 h-4" />
+            {t("Download CV", "Download CV")}
+          </a>
         </motion.div>
       </div>
     </section>
