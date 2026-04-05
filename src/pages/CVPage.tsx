@@ -220,6 +220,7 @@ const CVContent = () => {
       {/* CV Page */}
       <div className="pt-16 pb-12 print:pt-0 print:pb-0 print:px-0 px-4">
         <div
+          id="cv-content"
           className="max-w-[794px] mx-auto bg-white shadow-md print:shadow-none print:max-w-none print:w-full"
           style={{ fontFamily: "'Inter', sans-serif", fontSize: "9pt", color: "#1a1a1a", lineHeight: 1.7 }}
         >
@@ -362,25 +363,42 @@ const CVContent = () => {
       <style>{`
         @media print {
           @page { margin: 20mm 15mm; size: A4; }
+
           html, body {
             width: 210mm;
-            margin: 0;
-            padding: 0;
+            margin: 0 !important;
+            padding: 0 !important;
             background: white !important;
+            color: #1a1a1a !important;
+          }
+
+          /* Kill every compositing trigger so Chrome renders vector text, not raster */
+          * {
+            animation: none !important;
+            transition: none !important;
+            transform: none !important;
+            -webkit-transform: none !important;
+            filter: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            will-change: auto !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+          }
+
+          /* Apply color-adjust only to the CV content itself, not the whole page */
+          #cv-content {
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
           }
-          /* Kill the outer wrapper background that causes the black/gray square */
+
           #cv-outer { background: white !important; min-height: 0 !important; }
-          /* Ensure action bar is always hidden even if Tailwind class fails */
           #cv-action-bar { display: none !important; }
-          /* Remove all box shadows */
-          * { box-shadow: none !important; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-          /* Section titles don't break to a new page right after */
+
           h2 { break-after: avoid; page-break-after: avoid; }
-          /* Role title row doesn't break after */
           h4 { break-after: avoid; page-break-after: avoid; }
-          /* Avoid splitting bullet lists and individual text items */
           p, li { orphans: 3; widows: 3; }
           ul { break-inside: avoid; page-break-inside: avoid; }
         }

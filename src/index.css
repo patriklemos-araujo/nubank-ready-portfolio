@@ -60,6 +60,15 @@
   }
 }
 
+@media print {
+  html, body {
+    background: white !important;
+    color: #1a1a1a !important;
+    -webkit-print-color-adjust: unset !important;
+    print-color-adjust: unset !important;
+  }
+}
+
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent;

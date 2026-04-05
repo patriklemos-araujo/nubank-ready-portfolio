@@ -73,7 +73,7 @@ const SkillsSection = () => {
     },
     {
       icon: GitBranch,
-      title: t("DevOps & Evolução Técnica", "DevOps & Technical Growth"),
+      title: t("DevOps & Automação", "DevOps & Automation"),
       skills: [
         "Infrastructure as Code (IaC)",
         t("Conceitos DevOps", "DevOps Concepts"),

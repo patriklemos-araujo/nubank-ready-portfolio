@@ -6,12 +6,14 @@ import LanguageToggle from "./LanguageToggle";
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
   const { t } = useLanguage();
 
   const links = [
-    { label: "Skills", href: "#skills" },
-    { label: t("Experiência", "Experience"), href: "#experience" },
-    { label: t("Certificações", "Certifications"), href: "#certifications" },
+    { label: "Skills", href: "#skills", id: "skills" },
+    { label: t("Experiência", "Experience"), href: "#experience", id: "experience" },
+    { label: t("Projetos", "Projects"), href: "#projects", id: "projects" },
+    { label: t("Certificações", "Certifications"), href: "#certifications", id: "certifications" },
   ];
 
   useEffect(() => {
@@ -22,6 +24,21 @@ const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [menuOpen]);
+
+  useEffect(() => {
+    const sections = links.map((l) => document.getElementById(l.id)).filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    sections.forEach((s) => observer.observe(s!));
+    return () => observer.disconnect();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <nav
@@ -42,14 +59,18 @@ const Navbar = () => {
             <a
               key={l.href}
               href={l.href}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className={`text-sm transition-colors ${
+                activeSection === l.id
+                  ? "text-primary font-medium"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
             >
               {l.label}
             </a>
           ))}
           <LanguageToggle />
           <a
-            href="mailto:patrik_lemos@hotmail.com"
+            href="#contact"
             className="text-sm px-4 py-2 rounded-lg text-primary-foreground font-medium transition-all hover:opacity-90"
             style={{ backgroundImage: "var(--gradient-primary)" }}
           >
@@ -78,13 +99,17 @@ const Navbar = () => {
               key={l.href}
               href={l.href}
               onClick={() => setMenuOpen(false)}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors py-1"
+              className={`text-sm transition-colors py-1 ${
+                activeSection === l.id
+                  ? "text-primary font-medium"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
             >
               {l.label}
             </a>
           ))}
           <a
-            href="mailto:patrik_lemos@hotmail.com"
+            href="#contact"
             onClick={() => setMenuOpen(false)}
             className="text-sm px-4 py-2 rounded-lg text-primary-foreground font-medium text-center transition-all hover:opacity-90 mt-1"
             style={{ backgroundImage: "var(--gradient-primary)" }}

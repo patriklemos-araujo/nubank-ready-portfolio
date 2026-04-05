@@ -17,21 +17,24 @@ const ExperienceSection = () => {
           keyProject: null,
           highlights: [
             t(
-              "Assumiu toda a área de tech: suporte, infra, segurança, dev e engenharia de dados",
-              "Took full ownership of tech: support, infra, security, dev & data engineering"
-            ),
-            t("Liderança de equipe multidisciplinar de 6 profissionais", "Led a 6-member multidisciplinary team"),
-            t(
-              "Gestão de orçamento de TI (headcount + G&A) com foco em eficiência de custos",
-              "IT budget management (headcount + G&A) focused on cost efficiency"
+              "Responsável pela área completa de tecnologia: suporte, infraestrutura, segurança, desenvolvimento de software e engenharia de dados",
+              "Responsible for the full technology area: support, infrastructure, security, software development and data engineering"
             ),
             t(
-              "Resultados e postura de cybersegurança apresentados diretamente aos sócios",
-              "Results and cybersecurity posture presented directly to the partners"
+              "Escopo atual: 140 usuários · 3 CPDs · 2 clouds (Azure + AWS) · 13 fornecedores · 4 aplicações web internas",
+              "Current scope: 140 users · 3 data centers · 2 clouds (Azure + AWS) · 13 vendors · 4 internal web apps"
             ),
             t(
-              "Escopo: 140 usuários · 3 CPDs · 2 clouds (Azure + AWS) · 13 fornecedores · 4 aplicações web internas",
-              "Scope: 140 users · 3 data centers · 2 clouds (Azure + AWS) · 13 vendors · 4 internal web apps"
+              "Liderança de equipe multidisciplinar de 6 profissionais com gestão de orçamento (headcount + G&A)",
+              "Leadership of a 6-member multidisciplinary team with budget management (headcount + G&A)"
+            ),
+            t(
+              "Responsável pela postura de cybersegurança da empresa, com resultados apresentados diretamente aos sócios",
+              "Responsible for the company's cybersecurity posture, with results presented directly to the partners"
+            ),
+            t(
+              "Conduz projetos estratégicos em parceria com áreas de negócio e stakeholders",
+              "Drives strategic projects in partnership with business areas and stakeholders"
             ),
           ],
         },
@@ -41,13 +44,20 @@ const ExperienceSection = () => {
           keyProject: null,
           highlights: [
             t(
-              "Gestão de equipe de 4 profissionais (suporte, infra e segurança)",
-              "Managed a team of 4 (support, infra and security)"
+              "Gestão de equipe de 4 profissionais nas áreas de suporte, infraestrutura e segurança da informação",
+              "Management of a 4-member team across support, infrastructure and information security"
             ),
-            t("Administração de ambiente de alta disponibilidade", "High-availability environment administration"),
             t(
-              "Gestão de recursos cloud (AWS e Azure) e relacionamento com fornecedores",
-              "Cloud resource management (AWS & Azure) and vendor relations"
+              "Responsável pela administração e continuidade de ambiente de alta disponibilidade (servidores, rede e cloud)",
+              "Responsible for the administration and continuity of a high-availability environment (servers, network and cloud)"
+            ),
+            t(
+              "Gestão de recursos cloud (AWS e Azure), projetos de infraestrutura e relacionamento com fornecedores",
+              "Cloud resource management (AWS & Azure), infrastructure projects and vendor relations"
+            ),
+            t(
+              "Responsável pelo orçamento da área de infraestrutura",
+              "Responsible for the infrastructure area budget"
             ),
           ],
         },
@@ -55,13 +65,17 @@ const ExperienceSection = () => {
           role: t("Analista de Infraestrutura Sênior", "Senior Infrastructure Analyst"),
           period: t("Jan/2023 – Jun/2023", "Jan/2023 – Jun/2023"),
           keyProject: t(
-            "Integração pós-M&A JiveMauá — migração tenant-to-tenant Office 365 e consolidação de redes, servidores e cloud",
-            "Post-M&A JiveMauá integration — Office 365 tenant-to-tenant migration and consolidation of networks, servers & cloud"
+            "Integração pós-M&A JiveMauá — fusão completa de infraestrutura, dados e fornecedores entre as duas empresas",
+            "Post-M&A JiveMauá integration — full merger of infrastructure, data and vendors between both companies"
           ),
           highlights: [
             t(
-              "Promovido a Coordenador em apenas 4 meses após entrega do projeto",
-              "Promoted to Coordinator in just 4 months after project delivery"
+              "Escopo: 340 usuários · migração tenant-to-tenant Office 365 · migração de File Server · consolidação de redes, servidores, cloud e fornecedores",
+              "Scope: 340 users · Office 365 tenant-to-tenant migration · File Server migration · consolidation of networks, servers, cloud and vendors"
+            ),
+            t(
+              "Promovido a Coordenador de Infraestrutura em apenas 4 meses, reconhecimento direto pela entrega do projeto",
+              "Promoted to Infrastructure Coordinator in just 4 months, a direct recognition of the project delivery"
             ),
           ],
         },
@@ -76,13 +90,21 @@ const ExperienceSection = () => {
           role: t("Especialista / Gerente de Infraestrutura", "Infrastructure Specialist / Manager"),
           period: "2022 – Jan/2023",
           keyProject: t(
-            "Criação de holding — cada fundo tornou-se empresa independente com infraestrutura e tenant Office 365 próprios",
-            "Holding creation — each fund became an independent entity with its own infrastructure and Office 365 tenant"
+            "Criação de holding — cada fundo de investimento tornou-se empresa independente com infraestrutura e tenant Office 365 próprios, sem impacto na operação",
+            "Holding creation — each investment fund became an independent company with its own infrastructure and Office 365 tenant, with zero business impact"
           ),
           highlights: [
             t(
-              "Responsável por toda operação de TI: suporte, infra e segurança",
-              "Responsible for the full IT operation: support, infra and security"
+              "Criação de múltiplas infraestruturas independentes do zero: redes, servidores e novos tenants Office 365",
+              "Created multiple independent infrastructures from scratch: networks, servers and new Office 365 tenants"
+            ),
+            t(
+              "Migração de dados entre tenants e provisionamento completo de cada novo ambiente",
+              "Data migration between tenants and full provisioning of each new environment"
+            ),
+            t(
+              "Responsável por toda a operação de TI: suporte, infraestrutura e segurança da informação",
+              "Responsible for the full IT operation: support, infrastructure and information security"
             ),
           ],
         },
@@ -90,17 +112,17 @@ const ExperienceSection = () => {
           role: t("Analista de Infraestrutura Sênior", "Senior Infrastructure Analyst"),
           period: "2020 – 2022",
           keyProject: t(
-            "Integração de infraestrutura pós-aquisição de asset management",
-            "Infrastructure integration following asset management acquisition"
+            "Integração de infraestrutura pós-aquisição — consolidação completa de redes, servidores e segurança entre as empresas",
+            "Post-acquisition infrastructure integration — full consolidation of networks, servers and security between companies"
           ),
           highlights: [
             t(
-              "Gerenciamento de servidores, switches L2/L3, firewalls e VPNs",
-              "Management of servers, L2/L3 switches, firewalls and VPNs"
+              "Consolidação de redes, servidores físicos e virtuais, switches L2/L3 e firewalls",
+              "Consolidation of networks, physical and virtual servers, L2/L3 switches and firewalls"
             ),
             t(
-              "Segurança: DR Test, Pentest, Phishing Simulation, Patch Management",
-              "Security: DR Test, Pentest, Phishing Simulation, Patch Management"
+              "Segurança da informação: DR Test, Pentest, Phishing Simulation, Patch Management e gestão de ambiente DRP em Azure",
+              "Information security: DR test, pentest, phishing simulation, patch management and DRP environment management in Azure"
             ),
           ],
         },
@@ -108,13 +130,17 @@ const ExperienceSection = () => {
           role: t("Analista de Infraestrutura e Suporte II", "Infrastructure & Support Analyst II"),
           period: t("~2015 – 2020", "~2015 – 2020"),
           keyProject: t(
-            "Migração Exchange On-Premises → Office 365 + refresh completo de infraestrutura (Firewall, Switches Core e Acesso)",
-            "Exchange On-Premises → Office 365 migration + full infrastructure refresh (Firewall, Core & Access Switches)"
+            "Migração Exchange On-Premises → Office 365 para 50+ usuários + refresh completo de infraestrutura (Firewall, Switches Core e de Acesso)",
+            "Exchange On-Premises → Office 365 migration for 50+ users + full infrastructure refresh (Firewall, Core & Access Switches)"
           ),
           highlights: [
             t(
-              "Administração de Office 365, monitoramento de firewall, suporte N1/N2/N3",
-              "Office 365 administration, firewall monitoring, L1/L2/L3 support"
+              "Administração de Office 365: Exchange Online, SharePoint, gestão de usuários e licenças",
+              "Office 365 administration: Exchange Online, SharePoint, user and license management"
+            ),
+            t(
+              "Suporte N1/N2/N3, monitoramento de firewall e gestão de fornecedores e parceiros de tecnologia",
+              "L1/L2/L3 support, firewall monitoring and technology vendor and partner management"
             ),
           ],
         },
@@ -123,10 +149,25 @@ const ExperienceSection = () => {
           period: t("2014 (~10 meses)", "2014 (~10 months)"),
           keyProject: null,
           highlights: [
-            t("Primeiro contato com o mercado financeiro", "First contact with the financial market"),
             t(
-              "Efetivado como Analista II diretamente após o estágio",
-              "Hired as Analyst II directly after the internship"
+              "Atendimento ao usuário final e suporte a infraestrutura física em ambiente de mercado financeiro",
+              "End-user support and physical infrastructure assistance in a financial market environment"
+            ),
+            t(
+              "Auxílio na configuração e manutenção de equipamentos de rede e workstations",
+              "Assisted in the configuration and maintenance of network equipment and workstations"
+            ),
+            t(
+              "Gestão de chamados e atendimento presencial em ambiente corporativo de alta demanda",
+              "Ticket management and on-site support in a high-demand corporate environment"
+            ),
+            t(
+              "Suporte a ativos de TI: inventário, provisionamento e manutenção de equipamentos",
+              "IT asset support: inventory, provisioning and equipment maintenance"
+            ),
+            t(
+              "Efetivado como Analista II diretamente ao final do estágio",
+              "Hired as Analyst II directly at the end of the internship"
             ),
           ],
         },

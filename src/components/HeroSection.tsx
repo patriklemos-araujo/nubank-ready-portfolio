@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
-import { Mail, Linkedin, MapPin } from "lucide-react";
+import { Mail, Linkedin, MapPin, ChevronDown } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import profilePhoto from "@/assets/profile-photo.png";
 
@@ -41,6 +41,13 @@ const HeroSection = () => {
   const { t } = useLanguage();
   const statsRef = useRef(null);
   const statsInView = useInView(statsRef, { once: true });
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 80);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const stats: Stat[] = [
     { value: "12+", label: t("Anos em TI", "Years in IT") },
@@ -64,16 +71,6 @@ const HeroSection = () => {
         <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
           <div className="w-36 h-36 md:w-44 md:h-44 mx-auto mb-6 rounded-full overflow-hidden ring-4 ring-primary/30 shadow-2xl shadow-primary/20">
             <img src={profilePhoto} alt="Patrik Lemos" className="w-full h-full object-cover object-top" />
-          </div>
-        </motion.div>
-
-        {/* Available badge */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.15 }}>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 mb-5">
-            <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            <span className="text-sm text-muted-foreground">
-              {t("Disponível para novas oportunidades", "Available for new opportunities")}
-            </span>
           </div>
         </motion.div>
 
@@ -103,8 +100,8 @@ const HeroSection = () => {
           className="text-sm text-muted-foreground/70 max-w-2xl mx-auto mb-6"
         >
           {t(
-            "Profissional de tecnologia com +12 anos de experiência, sendo 11 no mercado financeiro (asset management). Especialista em infraestrutura, cybersegurança e liderança de equipes multidisciplinares — com histórico comprovado em 3 integrações pós-M&A e gestão de ambientes críticos em nuvem híbrida (Azure + AWS). Atualmente liderando toda a área de tecnologia de uma gestora de investimentos, respondendo diretamente aos sócios.",
-            "Technology professional with 12+ years of experience, 11 of which in the financial market (asset management). Specialist in infrastructure, cybersecurity, and cross-functional team leadership — with a proven track record in 3 post-M&A integrations and management of critical hybrid cloud environments (Azure + AWS). Currently leading the entire technology department of an investment management firm, reporting directly to the partners."
+            "+12 anos em TI, 11 no mercado financeiro. Head de Tecnologia em uma gestora de investimentos — liderando infra, segurança, cloud e times multidisciplinares, com 3 integrações pós-M&A e reporte direto aos sócios.",
+            "12+ years in IT, 11 in the financial market. Head of Technology at an investment management firm — leading infra, security, cloud and multidisciplinary teams, with 3 post-M&A integrations and direct report to the partners."
           )}
         </motion.p>
 
@@ -150,6 +147,23 @@ const HeroSection = () => {
         </motion.div>
 
       </div>
+
+      {/* Scroll indicator */}
+      <motion.a
+        href="#skills"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: scrolled ? 0 : 1 }}
+        transition={{ duration: 0.4 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-muted-foreground/50 hover:text-primary transition-colors"
+        aria-label="Scroll down"
+      >
+        <motion.div
+          animate={{ y: [0, 6, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <ChevronDown className="w-5 h-5" />
+        </motion.div>
+      </motion.a>
     </section>
   );
 };
