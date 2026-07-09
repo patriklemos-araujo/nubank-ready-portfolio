@@ -13,6 +13,7 @@ const Navbar = () => {
     { label: "Skills", href: "#skills", id: "skills" },
     { label: t("Experiência", "Experience"), href: "#experience", id: "experience" },
     { label: t("Projetos", "Projects"), href: "#projects", id: "projects" },
+    { label: t("Software & IA", "Software & AI"), href: "#software-ia", id: "software-ia" },
     { label: t("Certificações", "Certifications"), href: "#certifications", id: "certifications" },
   ];
 
@@ -44,7 +45,7 @@ const Navbar = () => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-background/80 backdrop-blur-lg border-b border-border"
+          ? "bg-background/85 backdrop-blur-lg border-b border-primary/15 shadow-[0_1px_0_0_hsl(270_100%_50%_/_0.08)]"
           : "bg-transparent"
       }`}
     >

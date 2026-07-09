@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Network, Shield, Cloud, Monitor, Users, GitBranch } from "lucide-react";
+import { Network, Shield, Cloud, Monitor, Users, GitBranch, Bot } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const SkillsSection = () => {
@@ -23,12 +23,12 @@ const SkillsSection = () => {
       icon: Shield,
       title: t("Segurança", "Security"),
       skills: [
-        t("Cybersegurança", "Cybersecurity"),
-        "Pentest",
-        "Phishing Simulation",
+        "M365 E5 / Defender",
+        "Intune / MDM",
+        "Conditional Access",
+        "Fortigate · Sophos",
+        "Pentest & Phishing",
         t("Controles de Acesso", "Access Controls"),
-        t("Manuais e Políticas", "Security Policies"),
-        t("Treinamento de Conscientização", "Awareness Training"),
       ],
       highlight: true,
     },
@@ -36,14 +36,28 @@ const SkillsSection = () => {
       icon: Cloud,
       title: "Cloud & Servers",
       skills: [
+        t("AWS (Multi-account)", "AWS (Multi-account)"),
         "Azure",
-        "AWS (Data Lake)",
+        "Terraform",
+        "CloudFormation",
         "Windows Server",
-        t("Virtualização", "Virtualization"),
         t("Alta Disponibilidade", "High Availability"),
-        t("Monitoramento", "Monitoring"),
       ],
       highlight: true,
+    },
+    {
+      icon: Bot,
+      title: t("Software & IA", "Software & AI"),
+      skills: [
+        t("Automação com IA", "AI Automation"),
+        "Python / Scripts",
+        "AWS Lambda · Amplify",
+        "DynamoDB · S3",
+        "API Gateway",
+        "Well-Architected",
+      ],
+      highlight: true,
+      featured: true,
     },
     {
       icon: Monitor,
@@ -73,14 +87,14 @@ const SkillsSection = () => {
     },
     {
       icon: GitBranch,
-      title: t("DevOps & Automação", "DevOps & Automation"),
+      title: t("DevOps & IaC", "DevOps & IaC"),
       skills: [
-        "Infrastructure as Code (IaC)",
-        t("Conceitos DevOps", "DevOps Concepts"),
-        "CI/CD",
-        t("Automação de Infra", "Infra Automation"),
+        "Terraform",
         "CloudFormation",
-        "Git",
+        "GitHub Actions",
+        "PR-gated CI/CD",
+        "Drift Detection",
+        "Remote State / OIDC",
       ],
       highlight: false,
     },
@@ -109,10 +123,10 @@ const SkillsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className={`group relative p-6 rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
+              className={`group relative p-6 rounded-2xl border backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 ${"featured" in cat && cat.featured ? "md:col-span-2 lg:col-span-3 animate-border-glow" : ""} ${
                 cat.highlight
-                  ? "border-primary/30 bg-primary/5 hover:border-primary/50 hover:glow"
-                  : "border-border bg-card hover:border-primary/20"
+                  ? "border-primary/30 bg-primary/8 hover:border-primary/50 hover:glow"
+                  : "border-white/8 bg-card/60 hover:border-primary/25"
               }`}
             >
               {cat.highlight && (
@@ -124,7 +138,7 @@ const SkillsSection = () => {
               )}
               <cat.icon className="w-8 h-8 text-primary mb-4" />
               <h3 className="text-lg font-semibold font-heading mb-3">{cat.title}</h3>
-              <div className="grid grid-cols-2 gap-2">
+              <div className={`grid gap-2 ${"featured" in cat && cat.featured ? "grid-cols-3 sm:grid-cols-6" : "grid-cols-2"}`}>
                 {cat.skills.map((s) => (
                   <span
                     key={s}

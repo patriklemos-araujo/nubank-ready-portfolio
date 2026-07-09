@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Award, GraduationCap, Globe } from "lucide-react";
+import { Award, GraduationCap, Globe, Clock } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const certs = [
@@ -28,10 +28,43 @@ const certs = [
     tagClass: "text-green-400 bg-green-400/10",
   },
   {
+    name: "Cambridge KET",
+    year: "2017",
+    tag: "Languages",
+    tagClass: "text-sky-400 bg-sky-400/10",
+  },
+  {
     name: "ITIL V3 Foundation",
     year: "2016",
     tag: "IT Management",
     tagClass: "text-slate-400 bg-slate-400/10",
+  },
+  {
+    name: "Microsoft MTA Networking",
+    year: "2016",
+    tag: "Networking",
+    tagClass: "text-green-400 bg-green-400/10",
+  },
+];
+
+const certsInProgress = [
+  {
+    name: "SAA-C03 · AWS Solutions Architect Associate",
+    tag: "Cloud",
+    tagClass: "text-blue-400 bg-blue-400/10",
+    status: "studying" as const,
+  },
+  {
+    name: "AZ-500 · Microsoft Azure Security Engineer",
+    tag: "Security",
+    tagClass: "text-purple-400 bg-purple-400/10",
+    status: "radar" as const,
+  },
+  {
+    name: "HashiCorp Terraform Associate",
+    tag: "IaC",
+    tagClass: "text-amber-400 bg-amber-400/10",
+    status: "radar" as const,
   },
 ];
 
@@ -87,6 +120,42 @@ const CertificationsSection = () => {
                   </span>
                 </motion.div>
               ))}
+
+              {/* In progress */}
+              <div className="pt-2">
+                <div className="flex items-center gap-2 mb-3">
+                  <Clock className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="text-xs font-medium text-amber-400 uppercase tracking-wider">
+                    {t("Em andamento", "In Progress")}
+                  </span>
+                </div>
+                <div className="space-y-2">
+                  {certsInProgress.map((c, i) => (
+                    <motion.div
+                      key={c.name}
+                      initial={{ opacity: 0, x: -15 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: i * 0.06 }}
+                      className="flex items-center justify-between p-4 rounded-xl border border-dashed border-amber-400/30 bg-amber-400/5 gap-3"
+                    >
+                      <div className="flex flex-col gap-1 min-w-0">
+                        <span className="text-sm font-medium truncate text-foreground/80">{c.name}</span>
+                        <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full w-fit ${c.tagClass}`}>
+                          {c.tag}
+                        </span>
+                      </div>
+                      <span className={`text-[10px] px-2.5 py-1 rounded-full shrink-0 font-medium ${
+                        c.status === "studying"
+                          ? "text-amber-400 bg-amber-400/10"
+                          : "text-slate-400 bg-slate-400/10"
+                      }`}>
+                        {c.status === "studying" ? t("Estudando", "Studying") : "Radar"}
+                      </span>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 

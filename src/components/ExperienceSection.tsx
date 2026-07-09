@@ -9,24 +9,24 @@ const ExperienceSection = () => {
     {
       name: "Jive Investments",
       nameDetail: t("(JiveMauá)", "(JiveMauá)"),
-      duration: t("3 anos e 3 meses", "3 years & 3 months"),
+      duration: t("3 anos e 6 meses", "3 years & 6 months"),
       roles: [
         {
           role: t("Coordenador de TI / Head de Tecnologia", "IT Coordinator / Head of Technology"),
-          period: t("Jan/2025 – Presente", "Jan/2025 – Present"),
+          period: "Jan/2025 – Jul/2026",
           keyProject: null,
           highlights: [
             t(
-              "Responsável pela área completa de tecnologia: suporte, infraestrutura, segurança, desenvolvimento de software e engenharia de dados",
-              "Responsible for the full technology area: support, infrastructure, security, software development and data engineering"
+              "Responsável pela área completa de tecnologia: suporte, infraestrutura, segurança e desenvolvimento de software — com gestão da infraestrutura de todas as contas AWS, incluindo ambiente de dados",
+              "Responsible for the full technology area: support, infrastructure, security and software development — managing infrastructure across all AWS accounts, including the data environment"
             ),
             t(
-              "Escopo atual: 140 usuários · 3 CPDs · 2 clouds (Azure + AWS) · 13 fornecedores · 4 aplicações web internas",
-              "Current scope: 140 users · 3 data centers · 2 clouds (Azure + AWS) · 13 vendors · 4 internal web apps"
+              "Escopo: 140 usuários · 3 CPDs · 2 clouds (Azure + AWS) · 13 fornecedores · 4 aplicações web internas",
+              "Scope: 140 users · 3 data centers · 2 clouds (Azure + AWS) · 13 vendors · 4 internal web apps"
             ),
             t(
-              "Liderança de equipe multidisciplinar de 6 profissionais com gestão de orçamento (headcount + G&A)",
-              "Leadership of a 6-member multidisciplinary team with budget management (headcount + G&A)"
+              "Liderança de equipe multidisciplinar de 4 profissionais com gestão de orçamento (headcount + G&A)",
+              "Leadership of a 4-member multidisciplinary team with budget management (headcount + G&A)"
             ),
             t(
               "Responsável pela postura de cybersegurança da empresa, com resultados apresentados diretamente aos sócios",
@@ -35,6 +35,18 @@ const ExperienceSection = () => {
             t(
               "Conduz projetos estratégicos em parceria com áreas de negócio e stakeholders",
               "Drives strategic projects in partnership with business areas and stakeholders"
+            ),
+            t(
+              "Entregou solução de otimização de custos AWS com agentes de IA (Well-Architected) — redução de ~52% na fatura mensal (de ~R$60K para ~R$29K)",
+              "Delivered AWS cost optimization solution using AI agents (Well-Architected) — ~52% reduction in monthly bill (from ~R$60K to ~R$29K)"
+            ),
+            t(
+              "Desenvolveu solução de otimização de armazenamento SharePoint com IA — liberou ~3,8 TB e evitou ~R$4,8K/mês em compras recorrentes de storage",
+              "Developed AI-driven SharePoint storage optimization — freed ~3.8 TB and avoided ~R$4.8K/month in recurring storage purchases"
+            ),
+            t(
+              "Estabeleceu padrão de arquitetura para novos projetos de software e IA: AWS + Terraform + GitHub Actions, com remote state, OIDC e CI/CD desde a concepção",
+              "Established architecture standard for new software and AI projects: AWS + Terraform + GitHub Actions with remote state, OIDC and CI/CD from day one"
             ),
           ],
         },
@@ -58,6 +70,10 @@ const ExperienceSection = () => {
             t(
               "Responsável pelo orçamento da área de infraestrutura",
               "Responsible for the infrastructure area budget"
+            ),
+            t(
+              "Liderou a produtização de soluções de IA desenvolvidas por colegas — arquitetura, segurança, hospedagem e integração com sistemas internos",
+              "Led the productionization of AI solutions developed by colleagues — architecture, security, hosting and integration with internal systems"
             ),
           ],
         },
@@ -189,8 +205,8 @@ const ExperienceSection = () => {
           </h2>
           <p className="text-muted-foreground max-w-xl">
             {t(
-              "+12 anos de trajetória em TI, com 11 anos no mercado financeiro desde 2014.",
-              "+12 years in IT, with 11 years in the financial market since 2014."
+              "+13 anos de trajetória em TI, com 12,6 anos no mercado financeiro.",
+              "13+ years in IT, with 12.6 years in the financial market."
             )}
           </p>
         </motion.div>
@@ -230,7 +246,7 @@ const ExperienceSection = () => {
                       transition={{ delay: ci * 0.1 + ri * 0.07 }}
                       className="relative pl-12"
                     >
-                      <div className="absolute left-2.5 top-3 w-3 h-3 rounded-full bg-primary ring-4 ring-background" />
+                      <div className="absolute left-2.5 top-3 w-3 h-3 rounded-full bg-primary ring-4 ring-background animate-glow-pulse" />
                       <div className="p-5 rounded-xl border border-border bg-card hover:border-primary/20 transition-colors">
                         <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
                           <h4 className="font-semibold font-heading text-foreground">{role.role}</h4>
