@@ -1,21 +1,119 @@
 import { motion } from "framer-motion";
-import { Rocket } from "lucide-react";
+import { Rocket, TrendingDown, Database, GitBranch, Layers, Zap, Globe } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import type { LucideIcon } from "lucide-react";
 
-const projects = [
+interface Project {
+  icon: LucideIcon;
+  titlePt: string;
+  titleEn: string;
+  company: string;
+  descPt: string;
+  descEn: string;
+  tags: string[];
+  highlight?: boolean;
+  metricValue?: string;
+  metricLabelPt?: string;
+  metricLabelEn?: string;
+}
+
+const softwareProjects: Project[] = [
   {
+    icon: TrendingDown,
+    titlePt: "Otimização de Custos AWS com Agente de IA",
+    titleEn: "AWS Cost Optimization with AI Agent",
+    company: "Jive Investments · 2026",
+    descPt:
+      "Agente de IA aplicando o framework Well-Architected da AWS para identificar e eliminar desperdícios de custo em múltiplas contas. Reduziu a fatura mensal de ~R$60K para ~R$29K — economia de ~52% mantida de forma contínua e automatizada.",
+    descEn:
+      "AI agent applying the AWS Well-Architected framework to identify and eliminate cost waste across multiple accounts. Reduced monthly bill from ~R$60K to ~R$29K — a ~52% saving maintained continuously and automatically.",
+    tags: ["AI Agent", "Well-Architected", "AWS", "Cost Optimization"],
+    highlight: true,
+    metricValue: "-52%",
+    metricLabelPt: "de redução na fatura AWS/mês",
+    metricLabelEn: "reduction in monthly AWS bill",
+  },
+  {
+    icon: Database,
+    titlePt: "Otimização de Armazenamento SharePoint com IA",
+    titleEn: "AI-Driven SharePoint Storage Optimization",
+    company: "Jive Investments · 2026",
+    descPt:
+      "Solução de IA para análise e otimização de armazenamento SharePoint — identificou e removeu arquivos obsoletos e duplicados, liberando ~3,8 TB. Evitou ~R$4,8K/mês em compras recorrentes de storage (~R$58K/ano).",
+    descEn:
+      "AI solution for SharePoint storage analysis and optimization — identified and removed obsolete and duplicate files, freeing ~3.8 TB. Avoided ~R$4.8K/month in recurring storage purchases (~R$58K/year).",
+    tags: ["AI", "SharePoint", "Azure", "Storage Optimization"],
+    highlight: true,
+    metricValue: "3.8 TB",
+    metricLabelPt: "de storage liberado",
+    metricLabelEn: "of freed storage",
+  },
+  {
+    icon: GitBranch,
+    titlePt: "Padrão de Arquitetura IaC para Projetos de IA",
+    titleEn: "IaC Architecture Standard for AI Projects",
+    company: "Jive Investments · 2026",
+    descPt:
+      "Estabeleceu o padrão de arquitetura para todos os projetos de software e IA: AWS + Terraform + GitHub Actions, com remote state, OIDC federation e CI/CD com PR-gated pipelines — todos os novos projetos nascem nessa arquitetura.",
+    descEn:
+      "Established the architecture standard for all software and AI projects: AWS + Terraform + GitHub Actions, with remote state, OIDC federation and CI/CD with PR-gated pipelines — all new projects are born with this architecture.",
+    tags: ["Terraform", "GitHub Actions", "OIDC", "IaC", "AWS"],
+    highlight: false,
+  },
+  {
+    icon: Layers,
+    titlePt: "Plataforma Interna de Gestão de TI",
+    titleEn: "Internal IT Management Platform",
+    company: "Jive Investments · 2026",
+    descPt:
+      "Plataforma web interna para gestão de TI com módulos de Projetos, Gestão de Mudanças (GMUD) e e-mail integrado. Substituiu processos manuais em planilha e centralizou o controle operacional da área de TI.",
+    descEn:
+      "Internal web platform for IT management with modules for Projects, Change Management (GMUD) and integrated email. Replaced manual spreadsheet processes and centralized operational IT control.",
+    tags: ["Python", "AWS", "Internal Tools", "GMUD"],
+    highlight: false,
+  },
+  {
+    icon: Zap,
+    titlePt: "Aplicação Serverless de Avaliação de Performance",
+    titleEn: "Serverless Performance-Evaluation App",
+    company: "Jive Investments · 2026",
+    descPt:
+      "Aplicação serverless para avaliação de performance construída sobre AWS Amplify, S3, DynamoDB e CloudFront. Arquitetura totalmente gerenciada com distribuição global via CDN e zero gestão de servidores.",
+    descEn:
+      "Serverless performance-evaluation application built on AWS Amplify, S3, DynamoDB and CloudFront. Fully managed architecture with global CDN distribution and zero server management.",
+    tags: ["Amplify", "S3", "DynamoDB", "CloudFront", "Serverless"],
+    highlight: false,
+  },
+  {
+    icon: Globe,
+    titlePt: "Portal de Intranet Corporativa",
+    titleEn: "Corporate Intranet Portal",
+    company: "Jive Investments · 2026",
+    descPt:
+      "Portal de intranet corporativa com SSO integrado aos sistemas-core da empresa e hub de comunicação interna. Centralizou o acesso a sistemas e reduziu a fricção operacional para todos os usuários.",
+    descEn:
+      "Corporate intranet portal with SSO integrated to core company systems and internal communications hub. Centralized system access and reduced operational friction for all users.",
+    tags: ["SSO", "Azure AD", "SharePoint", "Internal Tools"],
+    highlight: false,
+  },
+];
+
+const infraProjects: Project[] = [
+  {
+    icon: Rocket,
     titlePt: "Migração de CPD & Redesign de Rede Redundante",
     titleEn: "Data Center Migration & Redundant Network Redesign",
     company: "Jive Investments · 2026",
     descPt:
-      "Durante o carnaval de 2026, migrou o CPD completo para um novo andar e modernizou toda a arquitetura de rede. Implementou par de switches core em IRF (dispositivo lógico único), uplinks de 10Gbps redundantes para cada switch de acesso e links de internet chegando em equipamentos distintos do core — eliminando qualquer ponto único de falha. Antes, uma queda do core derrubava toda a rede; agora a operação continua mesmo com falha de um dos equipamentos.",
+      "Durante o carnaval de 2026, migrou o CPD completo para um novo andar e modernizou toda a arquitetura de rede. Implementou par de switches core em IRF (dispositivo lógico único), uplinks de 10Gbps redundantes para cada switch de acesso e links de internet chegando em equipamentos distintos do core — eliminando qualquer ponto único de falha.",
     descEn:
-      "During Carnival 2026, migrated the entire data center to a new floor and redesigned the full network architecture. Implemented an IRF core switch pair (acting as a single logical device), redundant 10Gbps uplinks to each access switch, and dual internet links terminating on separate core units — eliminating every single point of failure. Previously, a core failure would bring down the entire network; now operations continue even if one unit fails.",
+      "During Carnival 2026, migrated the entire data center to a new floor and redesigned the full network architecture. Implemented an IRF core switch pair (acting as a single logical device), redundant 10Gbps uplinks to each access switch, and dual internet links terminating on separate core units — eliminating every single point of failure.",
     tags: ["Network Architecture", "IRF", "Redundancy", "Data Center", "10Gbps"],
   },
   {
-    titlePt: "Fusão de Infraestrutura M&A",
-    titleEn: "Strategic M&A Infrastructure Merger",
+    icon: Rocket,
+    titlePt: "Fusão de Infraestrutura M&A (JiveMauá)",
+    titleEn: "Strategic M&A Infrastructure Merger (JiveMauá)",
     company: "Jive Investments · 2023",
     descPt:
       "Fusão completa de infraestrutura entre Jive e Mauá Capital: migração de dados entre servidores, consolidação de serviços e integração Office 365. Ambiente paralelo projetado para garantir zero downtime durante a transição. Escopo de 340 usuários — promovido a Coordenador em apenas 4 meses pela entrega do projeto.",
@@ -24,6 +122,7 @@ const projects = [
     tags: ["M&A", "Office 365", "Cloud", "Networking"],
   },
   {
+    icon: Rocket,
     titlePt: "Criação de Holding & Segregação de Infraestrutura",
     titleEn: "Holding Model Transition & Infrastructure Segregation",
     company: "NEO Investimentos · 2022",
@@ -34,6 +133,7 @@ const projects = [
     tags: ["Holding", "Office 365", "Infrastructure", "Migration"],
   },
   {
+    icon: Rocket,
     titlePt: "Integração de Infraestrutura Pós-Aquisição",
     titleEn: "Post-Acquisition Infrastructure Integration",
     company: "NEO Investimentos · 2020",
@@ -44,6 +144,7 @@ const projects = [
     tags: ["M&A", "Security", "Azure", "Networking"],
   },
   {
+    icon: Rocket,
     titlePt: "Migração Office 365 & Refresh de Infraestrutura",
     titleEn: "Office 365 Migration & Infrastructure Refresh",
     company: "NEO Investimentos · 2015",
@@ -55,74 +156,162 @@ const projects = [
   },
 ];
 
+const ProjectCard = ({ p, i, highlight }: { p: Project; i: number; highlight?: boolean }) => {
+  const { t } = useLanguage();
+  const Icon = p.icon;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: i * 0.08 }}
+      className={`group relative p-6 rounded-2xl border backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 flex flex-col gap-4 ${
+        highlight
+          ? "border-primary/35 bg-primary/8 hover:border-primary/55 hover:glow"
+          : "border-white/8 bg-card/60 hover:border-primary/25"
+      }`}
+    >
+      {highlight && (
+        <div className="absolute top-3 right-3">
+          <span className="text-[10px] uppercase tracking-widest text-primary font-medium px-2 py-1 rounded-full bg-primary/10">
+            Destaque
+          </span>
+        </div>
+      )}
+
+      {/* Header */}
+      <div className="flex items-start gap-3">
+        <div className={`p-2 rounded-lg shrink-0 mt-0.5 ${highlight ? "bg-primary/15" : "bg-primary/10"}`}>
+          <Icon className="w-4 h-4 text-primary" />
+        </div>
+        <div>
+          <h3 className="font-semibold font-heading text-foreground leading-snug pr-16">
+            {t(p.titlePt, p.titleEn)}
+          </h3>
+          <p className="text-xs text-muted-foreground mt-1">{p.company}</p>
+        </div>
+      </div>
+
+      {/* Metric callout */}
+      {p.metricValue && (
+        <div className="flex items-center gap-4 px-4 py-3 rounded-xl bg-primary/10 border border-primary/20">
+          <div className="text-3xl font-bold font-heading text-gradient leading-none shrink-0">
+            {p.metricValue}
+          </div>
+          <div className="text-xs text-muted-foreground leading-snug">
+            {t(p.metricLabelPt!, p.metricLabelEn!)}
+          </div>
+        </div>
+      )}
+
+      {/* Description */}
+      <p className="text-sm text-muted-foreground leading-relaxed">
+        {t(p.descPt, p.descEn)}
+      </p>
+
+      {/* Tags */}
+      <div className="flex flex-wrap gap-2 mt-auto">
+        {p.tags.map((tag) => (
+          <span
+            key={tag}
+            className="text-[10px] px-2.5 py-1 rounded-full bg-primary/10 text-primary font-medium"
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+    </motion.div>
+  );
+};
+
 const ProjectsSection = () => {
   const { t } = useLanguage();
 
   return (
     <section id="projects" className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto space-y-20">
+
+        {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-16"
         >
           <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
             {t("Projetos de", "Key")}{" "}
-            <span className="text-gradient">{t("Destaque", "Achievements")}</span>
+            <span className="text-gradient">{t("Destaque", "Projects")}</span>
           </h2>
           <p className="text-muted-foreground max-w-xl">
             {t(
-              "Iniciativas de alto impacto ao longo de 12 anos — integrações M&A, migrações críticas e modernização de infraestrutura.",
-              "High-impact initiatives across 12 years — M&A integrations, critical migrations, and infrastructure modernization."
+              "Iniciativas de alto impacto ao longo de 12 anos — automação com IA, integrações M&A e modernização de infraestrutura.",
+              "High-impact initiatives across 12 years — AI automation, M&A integrations, and infrastructure modernization."
             )}
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {projects.map((p, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-              className={`group relative p-6 rounded-2xl border border-border bg-card hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 flex flex-col gap-4 ${
-                i === projects.length - 1 && projects.length % 2 !== 0 ? "md:col-span-2" : ""
-              }`}
-            >
-              {/* Header */}
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-primary/10 shrink-0 mt-0.5">
-                  <Rocket className="w-4 h-4 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold font-heading text-foreground leading-snug">
-                    {t(p.titlePt, p.titleEn)}
-                  </h3>
-                  <p className="text-xs text-muted-foreground mt-1">{p.company}</p>
-                </div>
-              </div>
+        {/* Sub-section A: Software & AI */}
+        <div id="software-ia">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-8"
+          >
+            <h3 className="text-xl md:text-2xl font-bold font-heading mb-2">
+              {t("Software & ", "Software & ")}
+              <span className="text-gradient">{t("Automação com IA", "AI Automation")}</span>
+            </h3>
+            <p className="text-sm text-muted-foreground">
+              {t(
+                "Soluções desenvolvidas sobre AWS com IaC (Terraform + GitHub Actions) — da concepção ao deploy.",
+                "Solutions built on AWS with IaC (Terraform + GitHub Actions) — from concept to deploy."
+              )}
+            </p>
+          </motion.div>
 
-              {/* Description */}
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {t(p.descPt, p.descEn)}
-              </p>
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-2 mt-auto">
-                {p.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-[10px] px-2.5 py-1 rounded-full bg-primary/10 text-primary font-medium"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+          <div className="grid md:grid-cols-2 gap-6">
+            {softwareProjects.map((p, i) => (
+              <ProjectCard key={i} p={p} i={i} highlight={p.highlight} />
+            ))}
+          </div>
         </div>
+
+        {/* Divider */}
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+
+        {/* Sub-section B: Infrastructure & M&A */}
+        <div id="infra-ma">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-8"
+          >
+            <h3 className="text-xl md:text-2xl font-bold font-heading mb-2">
+              {t("Infraestrutura & ", "Infrastructure & ")}
+              <span className="text-gradient">M&A</span>
+            </h3>
+            <p className="text-sm text-muted-foreground">
+              {t(
+                "Integrações pós-M&A, migrações críticas e modernização de infraestrutura no mercado financeiro.",
+                "Post-M&A integrations, critical migrations, and infrastructure modernization in the financial market."
+              )}
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {infraProjects.map((p, i) => (
+              <ProjectCard
+                key={i}
+                p={p}
+                i={i}
+                highlight={false}
+              />
+            ))}
+          </div>
+        </div>
+
       </div>
     </section>
   );

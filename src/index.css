@@ -34,10 +34,11 @@
 
     --radius: 0.75rem;
 
-    --gradient-primary: linear-gradient(135deg, hsl(270, 100%, 50%), hsl(290, 80%, 55%));
+    --accent-cyan: 195 100% 50%;
+    --gradient-primary: linear-gradient(135deg, hsl(270, 100%, 55%), hsl(280, 85%, 58%), hsl(195, 100%, 50%));
     --gradient-card: linear-gradient(180deg, hsl(250, 15%, 12%), hsl(250, 15%, 8%));
     --gradient-hero: linear-gradient(160deg, hsl(250, 20%, 8%) 0%, hsl(270, 30%, 12%) 50%, hsl(250, 20%, 6%) 100%);
-    --shadow-glow: 0 0 40px -10px hsl(270 100% 50% / 0.3);
+    --shadow-glow: 0 0 40px -10px hsl(270 100% 50% / 0.35), 0 0 80px -20px hsl(195 100% 50% / 0.1);
     --shadow-card: 0 8px 32px -8px hsl(0 0% 0% / 0.4);
 
     --font-heading: 'Space Grotesk', sans-serif;
@@ -53,6 +54,8 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
+    background-image: radial-gradient(circle, hsl(270 100% 70% / 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -85,5 +88,35 @@
 
   .card-shadow {
     box-shadow: var(--shadow-card);
+  }
+}
+
+@keyframes border-glow-pulse {
+  0%, 100% {
+    border-color: hsl(270 100% 50% / 0.45);
+    box-shadow: 0 0 20px -5px hsl(270 100% 50% / 0.25);
+  }
+  50% {
+    border-color: hsl(195 100% 50% / 0.55);
+    box-shadow: 0 0 28px -5px hsl(195 100% 50% / 0.25);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px hsl(270 100% 60% / 0.9));
+  }
+  50% {
+    filter: drop-shadow(0 0 8px hsl(270 100% 60% / 1)) drop-shadow(0 0 18px hsl(195 100% 55% / 0.5));
+  }
+}
+
+@layer utilities {
+  .animate-border-glow {
+    animation: border-glow-pulse 3s ease-in-out infinite;
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite;
   }
 }

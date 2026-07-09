@@ -50,19 +50,20 @@ const HeroSection = () => {
   }, []);
 
   const stats: Stat[] = [
-    { value: "12+", label: t("Anos em TI", "Years in IT") },
-    { value: "11",  label: t("Anos Fin. Market", "Years Fin. Market") },
+    { value: "13+", label: t("Anos em TI", "Years in IT") },
+    { value: "12,6", label: t("Anos Fin. Market", "Years Fin. Market") },
     { value: "3",   label: t("Integrações M&A", "M&A Integrations") },
-    { value: "340+",label: t("Usuários", "Users Managed") },
-    { value: "2",   label: t("Clouds", "Clouds") },
+    { value: "340+",label: t("Usuários Gerenciados", "Users Managed") },
+    { value: "-52%", label: t("Economia AWS/mês", "AWS Monthly Savings") },
     { value: "7",   label: t("Certificações", "Certifications") },
   ];
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 py-24">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-primary/10 blur-[120px] animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-accent/8 blur-[100px] animate-pulse delay-1000" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-primary/15 blur-[120px] animate-pulse" />
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-accent/10 blur-[100px] animate-pulse delay-1000" />
+        <div className="absolute top-1/2 right-1/4 w-72 h-72 rounded-full blur-[110px] animate-pulse delay-700" style={{ backgroundColor: 'hsl(195 100% 50% / 0.07)' }} />
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto text-center w-full">
@@ -89,8 +90,8 @@ const HeroSection = () => {
           className="text-xl md:text-2xl text-muted-foreground font-light mb-4"
         >
           {t(
-            "Head de Tecnologia | Infra · CyberSecurity · Cloud · DevOps",
-            "Head of Technology | Infra · CyberSecurity · Cloud · DevOps"
+            "Technology Leader | Infraestrutura · Cloud · Security Engineer",
+            "Technology Leader | Infrastructure · Cloud · Security Engineer"
           )}
         </motion.p>
 
@@ -100,8 +101,8 @@ const HeroSection = () => {
           className="text-sm text-muted-foreground/70 max-w-2xl mx-auto mb-6"
         >
           {t(
-            "+12 anos em TI, 11 no mercado financeiro. Head de Tecnologia em uma gestora de investimentos — liderando infra, segurança, cloud e times multidisciplinares, com 3 integrações pós-M&A e reporte direto aos sócios.",
-            "12+ years in IT, 11 in the financial market. Head of Technology at an investment management firm — leading infra, security, cloud and multidisciplinary teams, with 3 post-M&A integrations and direct report to the partners."
+            "+13 anos em TI, 12,6 no mercado financeiro. De estagiário a Head de Tecnologia em gestoras de investimentos — liderando infraestrutura, cloud, segurança e automação com IA, com 3 integrações pós-M&A e reporte direto aos sócios.",
+            "13+ years in IT, 12.6 in the financial market. From intern to Head of Technology at investment management firms — leading infrastructure, cloud, security and AI automation, with 3 post-M&A integrations and direct report to partners."
           )}
         </motion.p>
 
@@ -137,7 +138,7 @@ const HeroSection = () => {
           className="grid grid-cols-3 md:grid-cols-6 gap-3"
         >
           {stats.map((s) => (
-            <div key={s.label} className="text-center p-3 rounded-xl border border-border bg-card/50">
+            <div key={s.label} className="text-center p-3 rounded-xl border border-white/8 bg-card/40 backdrop-blur-sm hover:border-primary/30 transition-colors">
               <div className="text-2xl md:text-3xl font-bold font-heading text-gradient mb-0.5">
                 <CounterValue value={s.value} inView={statsInView} />
               </div>
