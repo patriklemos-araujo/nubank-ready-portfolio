@@ -4,6 +4,12 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const certs = [
   {
+    name: "AWS Solutions Architect",
+    year: "2026",
+    tag: "Cloud",
+    tagClass: "text-blue-400 bg-blue-400/10",
+  },
+  {
     name: "AWS Cloud Practitioner",
     year: "2023",
     tag: "Cloud",
@@ -48,12 +54,6 @@ const certs = [
 ];
 
 const certsInProgress = [
-  {
-    name: "SAA-C03 · AWS Solutions Architect Associate",
-    tag: "Cloud",
-    tagClass: "text-blue-400 bg-blue-400/10",
-    status: "studying" as const,
-  },
   {
     name: "AZ-500 · Microsoft Azure Security Engineer",
     tag: "Security",
@@ -115,7 +115,7 @@ const CertificationsSection = () => {
                       {c.tag}
                     </span>
                   </div>
-                  <span className="text-xs text-muted-foreground bg-secondary px-2.5 py-1 rounded-full shrink-0">
+                  <span className="text-xs text-primary bg-primary/10 px-2.5 py-1 rounded-full shrink-0 font-medium">
                     {c.year}
                   </span>
                 </motion.div>

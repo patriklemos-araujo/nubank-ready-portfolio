@@ -3,6 +3,7 @@ import { motion, useInView } from "framer-motion";
 import { Mail, Linkedin, MapPin, ChevronDown } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import profilePhoto from "@/assets/profile-photo.png";
+import ParticleGrid from "./ParticleGrid";
 
 interface Stat {
   value: string;
@@ -55,22 +56,23 @@ const HeroSection = () => {
     { value: "3",   label: t("Integrações M&A", "M&A Integrations") },
     { value: "340+",label: t("Usuários Gerenciados", "Users Managed") },
     { value: "-52%", label: t("Economia AWS/mês", "AWS Monthly Savings") },
-    { value: "7",   label: t("Certificações", "Certifications") },
+    { value: "8",   label: t("Certificações", "Certifications") },
   ];
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 py-24">
+      <ParticleGrid />
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-primary/15 blur-[120px] animate-pulse" />
         <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-accent/10 blur-[100px] animate-pulse delay-1000" />
-        <div className="absolute top-1/2 right-1/4 w-72 h-72 rounded-full blur-[110px] animate-pulse delay-700" style={{ backgroundColor: 'hsl(195 100% 50% / 0.07)' }} />
+        <div className="absolute top-1/2 right-1/4 w-72 h-72 rounded-full blur-[110px] animate-pulse delay-700" style={{ backgroundColor: 'hsl(170 100% 50% / 0.07)' }} />
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto text-center w-full">
 
         {/* Photo */}
         <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
-          <div className="w-36 h-36 md:w-44 md:h-44 mx-auto mb-6 rounded-full overflow-hidden ring-4 ring-primary/30 shadow-2xl shadow-primary/20">
+          <div className="w-36 h-36 md:w-44 md:h-44 mx-auto mb-6 rounded-full overflow-hidden ring-4 ring-primary/30 shadow-2xl shadow-primary/20 animate-float">
             <img src={profilePhoto} alt="Patrik Lemos" className="w-full h-full object-cover object-top" />
           </div>
         </motion.div>
@@ -81,7 +83,7 @@ const HeroSection = () => {
           className="text-5xl md:text-7xl lg:text-8xl font-bold font-heading tracking-tight mb-4"
         >
           <span className="text-foreground">Patrik</span>{" "}
-          <span className="text-gradient">Lemos</span>
+          <span className="shimmer-text">Lemos</span>
         </motion.h1>
 
         {/* Title */}
@@ -101,8 +103,8 @@ const HeroSection = () => {
           className="text-sm text-muted-foreground/70 max-w-2xl mx-auto mb-6"
         >
           {t(
-            "+13 anos em TI, 12,6 no mercado financeiro. De estagiário a Head de Tecnologia em gestoras de investimentos — liderando infraestrutura, cloud, segurança e automação com IA, com 3 integrações pós-M&A e reporte direto aos sócios.",
-            "13+ years in IT, 12.6 in the financial market. From intern to Head of Technology at investment management firms — leading infrastructure, cloud, security and AI automation, with 3 post-M&A integrations and direct report to partners."
+            "2x AWS Certified · +13 anos em TI, 12,6 no mercado financeiro. De estagiário a Head de Tecnologia em gestoras de investimentos — liderando infraestrutura, cloud, segurança e automação com IA, com 3 integrações pós-M&A e reporte direto aos sócios.",
+            "2x AWS Certified · 13+ years in IT, 12.6 in the financial market. From intern to Head of Technology at investment management firms — leading infrastructure, cloud, security and AI automation, with 3 post-M&A integrations and direct report to partners."
           )}
         </motion.p>
 
@@ -116,11 +118,11 @@ const HeroSection = () => {
             patrik_lemos@hotmail.com
           </a>
           <a href="https://linkedin.com/in/patrik-lemos" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary hover:bg-muted transition-colors">
-            <Linkedin className="w-4 h-4 text-primary" />
+            <Linkedin className="w-4 h-4 text-[#0A66C2]" />
             LinkedIn
           </a>
           <span className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary">
-            <MapPin className="w-4 h-4 text-primary" />
+            <MapPin className="w-4 h-4 text-red-500" />
             São Paulo, SP
           </span>
         </motion.div>
@@ -138,7 +140,7 @@ const HeroSection = () => {
           className="grid grid-cols-3 md:grid-cols-6 gap-3"
         >
           {stats.map((s) => (
-            <div key={s.label} className="text-center p-3 rounded-xl border border-white/8 bg-card/40 backdrop-blur-sm hover:border-primary/30 transition-colors">
+            <div key={s.label} className="text-center p-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md hover:border-primary/40 hover:bg-white/8 hover:shadow-[0_0_20px_-5px_hsl(150_100%_45%_/_0.2)] transition-all duration-300">
               <div className="text-2xl md:text-3xl font-bold font-heading text-gradient mb-0.5">
                 <CounterValue value={s.value} inView={statsInView} />
               </div>

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, Linkedin, Download } from "lucide-react";
+import { Mail, Linkedin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const ContactSection = () => {
@@ -41,22 +41,10 @@ const ContactSection = () => {
             href="https://linkedin.com/in/patrik-lemos"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2.5 px-6 py-3 rounded-xl border border-border bg-card hover:border-primary/30 hover:bg-primary/5 text-sm text-muted-foreground hover:text-foreground transition-all duration-200"
+            className="flex items-center gap-2.5 px-6 py-3 rounded-xl border border-border bg-card hover:border-[#0A66C2]/30 hover:bg-[#0A66C2]/5 text-sm text-muted-foreground hover:text-foreground transition-all duration-200"
           >
-            <Linkedin className="w-4 h-4 text-primary" />
+            <Linkedin className="w-4 h-4 text-[#0A66C2]" />
             LinkedIn
-          </a>
-
-          {/* CV */}
-          <a
-            href="/cv/CV_Patrik_Lemos_EN.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-medium text-primary-foreground transition-all hover:opacity-90"
-            style={{ backgroundImage: "var(--gradient-primary)" }}
-          >
-            <Download className="w-4 h-4" />
-            {t("Download CV", "Download CV")}
           </a>
         </motion.div>
       </div>

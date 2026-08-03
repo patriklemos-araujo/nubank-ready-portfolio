@@ -72,7 +72,7 @@ const StatsSection = () => {
     { value: "3",   label: t("Integrações Pós-M&A", "Post-M&A Integrations") },
     { value: "340+",label: t("Usuários Gerenciados", "Managed Users") },
     { value: "2",   label: t("Clouds (Azure + AWS)", "Clouds (Azure + AWS)") },
-    { value: "7",   label: t("Certificações", "Certifications") },
+    { value: "8",   label: t("Certificações", "Certifications") },
   ];
 
   return (
