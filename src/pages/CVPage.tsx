@@ -3,7 +3,7 @@ import { useSearchParams, Link } from "react-router-dom";
 import { Printer, Globe, ArrowLeft } from "lucide-react";
 import { LanguageProvider, useLanguage } from "@/contexts/LanguageContext";
 
-const PURPLE = "#7c3aed";
+const PURPLE = "#00e676";
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h2 style={{
@@ -12,7 +12,7 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
     fontWeight: 700,
     letterSpacing: "0.12em",
     textTransform: "uppercase" as const,
-    fontFamily: "'Space Grotesk', sans-serif",
+    fontFamily: "'Urbanist', sans-serif",
     borderBottom: `1.5px solid ${PURPLE}`,
     paddingBottom: "4px",
     marginBottom: "12px",
@@ -181,6 +181,7 @@ const CVContent = () => {
   ];
 
   const certs = [
+    { name: "AWS Solutions Architect", year: "2026" },
     { name: "AWS Cloud Practitioner", year: "2023" },
     { name: "CompTIA Security+", year: "2022" },
     { name: "CompTIA Network+", year: "2020" },
@@ -229,7 +230,7 @@ const CVContent = () => {
             {/* Header */}
             <div style={{ borderTop: `4px solid ${PURPLE}`, paddingTop: "18px", marginBottom: "4px" }}>
               <h1 style={{
-                fontFamily: "'Space Grotesk', sans-serif",
+                fontFamily: "'Urbanist', sans-serif",
                 fontSize: "22pt",
                 fontWeight: 700,
                 color: "#0f0f0f",
@@ -268,7 +269,7 @@ const CVContent = () => {
                 <div key={company.name}>
                   {/* Company header */}
                   <div style={{ marginBottom: "10px" }}>
-                    <span style={{ fontWeight: 700, fontSize: "10pt", color: "#0f0f0f", fontFamily: "'Space Grotesk', sans-serif" }}>
+                    <span style={{ fontWeight: 700, fontSize: "10pt", color: "#0f0f0f", fontFamily: "'Urbanist', sans-serif" }}>
                       {company.name}
                     </span>
                     <div style={{ fontSize: "7.5pt", color: PURPLE, fontWeight: 600, marginTop: "2px" }}>

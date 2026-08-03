@@ -45,7 +45,7 @@ const Navbar = () => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-background/85 backdrop-blur-lg border-b border-primary/15 shadow-[0_1px_0_0_hsl(270_100%_50%_/_0.08)]"
+          ? "bg-background/85 backdrop-blur-lg border-b border-primary/15 shadow-[0_1px_0_0_hsl(150_100%_45%_/_0.08)]"
           : "bg-transparent"
       }`}
     >
@@ -70,13 +70,6 @@ const Navbar = () => {
             </a>
           ))}
           <LanguageToggle />
-          <a
-            href="#contact"
-            className="text-sm px-4 py-2 rounded-lg text-primary-foreground font-medium transition-all hover:opacity-90"
-            style={{ backgroundImage: "var(--gradient-primary)" }}
-          >
-            {t("Contato", "Contact")}
-          </a>
         </div>
 
         {/* Mobile controls */}
@@ -109,14 +102,6 @@ const Navbar = () => {
               {l.label}
             </a>
           ))}
-          <a
-            href="#contact"
-            onClick={() => setMenuOpen(false)}
-            className="text-sm px-4 py-2 rounded-lg text-primary-foreground font-medium text-center transition-all hover:opacity-90 mt-1"
-            style={{ backgroundImage: "var(--gradient-primary)" }}
-          >
-            {t("Contato", "Contact")}
-          </a>
         </div>
       )}
     </nav>
