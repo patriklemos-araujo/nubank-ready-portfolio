@@ -65,9 +65,9 @@ const HeroSection = () => {
     { value: "12+", label: t("Anos em Infra", "Years in Infra") },
     { value: "5",   label: t("Contas AWS (IaC)", "AWS Accounts (IaC)") },
     { value: "3",   label: t("Integrações M&A", "M&A Integrations") },
-    { value: "340", label: t("Usuários Gerenciados", "Users Managed") },
+    { value: "340", label: t("Pico de Usuários", "Peak Users Managed") },
     { value: "-52%", label: t("Economia AWS/mês", "AWS Monthly Savings") },
-    { value: "8",   label: t("Certificações", "Certifications") },
+    { value: "7",   label: t("Certificações", "Certifications") },
   ];
 
   return (
@@ -151,7 +151,7 @@ const HeroSection = () => {
           className="grid grid-cols-3 md:grid-cols-6 gap-3"
         >
           {stats.map((s) => (
-            <div key={s.label} className="text-center p-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md hover:border-primary/40 hover:bg-white/8 hover:shadow-[0_0_20px_-5px_hsl(150_100%_45%_/_0.2)] transition-all duration-300">
+            <div key={s.value} className="text-center p-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md hover:border-primary/40 hover:bg-white/8 hover:shadow-[0_0_20px_-5px_hsl(150_100%_45%_/_0.2)] transition-all duration-300">
               <div className="text-2xl md:text-3xl font-bold font-heading text-gradient mb-0.5">
                 <CounterValue value={s.value} inView={statsInView} />
               </div>

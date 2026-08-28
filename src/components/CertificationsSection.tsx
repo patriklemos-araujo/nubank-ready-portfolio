@@ -34,12 +34,6 @@ const certs = [
     tagClass: "text-green-400 bg-green-400/10",
   },
   {
-    name: "Cambridge KET",
-    year: "2017",
-    tag: "Languages",
-    tagClass: "text-sky-400 bg-sky-400/10",
-  },
-  {
     name: "ITIL V3 Foundation",
     year: "2016",
     tag: "IT Management",
