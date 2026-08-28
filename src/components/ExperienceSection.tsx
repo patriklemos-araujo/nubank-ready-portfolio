@@ -17,12 +17,12 @@ const ExperienceSection = () => {
           keyProject: null,
           highlights: [
             t(
-              "Responsável pela área completa de tecnologia: suporte, infraestrutura, segurança e desenvolvimento de software — com gestão da infraestrutura de todas as contas AWS, incluindo ambiente de dados",
-              "Responsible for the full technology area: support, infrastructure, security and software development — managing infrastructure across all AWS accounts, including the data environment"
+              "Responsável pela área completa de tecnologia: suporte, infraestrutura, segurança e desenvolvimento de software — com gestão da infraestrutura de 5 contas AWS, incluindo ambiente de dados",
+              "Responsible for the full technology area: support, infrastructure, security and software development — managing infrastructure across 5 AWS accounts, including the data environment"
             ),
             t(
-              "Escopo: 140 usuários · 3 CPDs · 2 clouds (Azure + AWS) · 13 fornecedores · 4 aplicações web internas",
-              "Scope: 140 users · 3 data centers · 2 clouds (Azure + AWS) · 13 vendors · 4 internal web apps"
+              "Escopo: 125 usuários (pico de 340 pós-fusão em 2023) · 3 CPDs · 2 clouds (Azure + AWS) · 13 fornecedores · 4 aplicações web internas",
+              "Scope: 125 users (peak of 340 post-merger in 2023) · 3 data centers · 2 clouds (Azure + AWS) · 13 vendors · 4 internal web apps"
             ),
             t(
               "Liderança de equipe multidisciplinar de 4 profissionais com gestão de orçamento (headcount + G&A)",
@@ -37,12 +37,12 @@ const ExperienceSection = () => {
               "Drives strategic projects in partnership with business areas and stakeholders"
             ),
             t(
-              "Entregou solução de otimização de custos AWS com agentes de IA (Well-Architected) — redução de ~52% na fatura mensal (de ~R$60K para ~R$29K)",
-              "Delivered AWS cost optimization solution using AI agents (Well-Architected) — ~52% reduction in monthly bill (from ~R$60K to ~R$29K)"
+              "Conduziu auditoria recorrente de custos em 5 contas AWS com prompt estruturado contra o Well-Architected Framework — redução de ~52% na fatura mensal (~R$60K → ~R$29K / ~US$12K → ~US$5,8K, ~US$70K/ano de economia)",
+              "Ran recurring cost audit across 5 AWS accounts using a structured prompt against the Well-Architected Framework — ~52% reduction in monthly bill (~R$60K → ~R$29K / ~US$12K → ~US$5.8K, ~US$70K/yr savings)"
             ),
             t(
-              "Desenvolveu solução de otimização de armazenamento SharePoint com IA — liberou ~3,8 TB e evitou ~R$4,8K/mês em compras recorrentes de storage",
-              "Developed AI-driven SharePoint storage optimization — freed ~3.8 TB and avoided ~R$4.8K/month in recurring storage purchases"
+              "Desenvolveu solução de otimização de armazenamento SharePoint com IA — liberou ~3,8 TB de ~13 TB e evitou ~R$4,8K/mês (~US$960/mês, ~US$11K/ano) em compras recorrentes de storage",
+              "Developed AI-driven SharePoint storage optimization — freed ~3.8 TB out of ~13 TB and avoided ~R$4.8K/month (~US$960/mo, ~US$11K/yr) in recurring storage purchases"
             ),
             t(
               "Estabeleceu padrão de arquitetura para novos projetos de software e IA: AWS + Terraform + GitHub Actions, com remote state, OIDC e CI/CD desde a concepção",
