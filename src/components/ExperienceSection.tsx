@@ -205,8 +205,8 @@ const ExperienceSection = () => {
           </h2>
           <p className="text-muted-foreground max-w-xl">
             {t(
-              "+13 anos de trajetória em TI, com 12,6 anos no mercado financeiro.",
-              "13+ years in IT, with 12.6 years in the financial market."
+              "Mais de uma década construindo e operando infraestrutura de produção no mercado financeiro.",
+              "Over a decade building and running production infrastructure in the financial market."
             )}
           </p>
         </motion.div>

@@ -55,15 +55,21 @@ const certs = [
 
 const certsInProgress = [
   {
-    name: "AZ-500 · Microsoft Azure Security Engineer",
-    tag: "Security",
-    tagClass: "text-purple-400 bg-purple-400/10",
-    status: "radar" as const,
-  },
-  {
     name: "HashiCorp Terraform Associate",
     tag: "IaC",
     tagClass: "text-amber-400 bg-amber-400/10",
+    status: "radar" as const,
+  },
+  {
+    name: "CKA · Certified Kubernetes Administrator",
+    tag: "Kubernetes",
+    tagClass: "text-blue-400 bg-blue-400/10",
+    status: "radar" as const,
+  },
+  {
+    name: "AWS DevOps Engineer Professional (DOP-C02)",
+    tag: "DevOps",
+    tagClass: "text-green-400 bg-green-400/10",
     status: "radar" as const,
   },
 ];

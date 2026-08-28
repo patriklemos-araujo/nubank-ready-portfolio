@@ -4,6 +4,7 @@ import HeroSection from "@/components/HeroSection";
 import SkillsSection from "@/components/SkillsSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import ProjectsSection from "@/components/ProjectsSection";
+import LabSection from "@/components/LabSection";
 import CertificationsSection from "@/components/CertificationsSection";
 import ContactSection from "@/components/ContactSection";
 import BackToTop from "@/components/BackToTop";
@@ -16,6 +17,7 @@ const PageContent = () => (
     <SkillsSection />
     <ExperienceSection />
     <ProjectsSection />
+    <LabSection />
     <CertificationsSection />
     <ContactSection />
     <Footer />
