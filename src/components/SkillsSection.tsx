@@ -15,6 +15,7 @@ const SkillsSection = () => {
         "PR-gated CI/CD",
         "Drift Detection",
         "Remote State / OIDC",
+        "Docker",
         "Linux",
         "Git",
         "PowerShell",
