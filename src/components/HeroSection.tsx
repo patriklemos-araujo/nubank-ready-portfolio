@@ -65,9 +65,9 @@ const HeroSection = () => {
     { value: "12+", label: t("Anos em Infra", "Years in Infra") },
     { value: "5",   label: t("Contas AWS (IaC)", "AWS Accounts (IaC)") },
     { value: "3",   label: t("Integrações M&A", "M&A Integrations") },
-    { value: "140", label: t("Usuários Gerenciados", "Users Managed") },
+    { value: "340", label: t("Usuários Gerenciados", "Users Managed") },
     { value: "-52%", label: t("Economia AWS/mês", "AWS Monthly Savings") },
-    { value: "4",   label: t("Certificações", "Certifications") },
+    { value: "8",   label: t("Certificações", "Certifications") },
   ];
 
   return (
