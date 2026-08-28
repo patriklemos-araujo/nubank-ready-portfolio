@@ -11,34 +11,42 @@ interface Stat {
 }
 
 const CounterValue = ({ value, inView }: { value: string; inView: boolean }) => {
-  const match = value.match(/^(\d+)(\+?)$/);
+  const match = value.match(/^(-?\d+)(\+?%?)$/);
   const target = match ? parseInt(match[1]) : 0;
   const suffix = match ? match[2] : "";
   const isNumeric = !!match;
   const [count, setCount] = useState(target);
-  const [hasAnimated, setHasAnimated] = useState(false);
+  const animated = useRef(false);
 
   useEffect(() => {
-    if (!inView || !isNumeric || hasAnimated) return;
-    setHasAnimated(true);
-    setCount(0);
+    if (!inView || !isNumeric || animated.current) return;
+    animated.current = true;
+
+    const absTarget = Math.abs(target);
+    const sign = target < 0 ? "-" : "";
     const duration = 1400;
     let startTime: number | null = null;
     let frameId: number;
 
-    frameId = requestAnimationFrame(function animate(timestamp) {
+    setCount(0);
+
+    frameId = requestAnimationFrame(function step(timestamp) {
       if (!startTime) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.floor(eased * target));
-      if (progress < 1) frameId = requestAnimationFrame(animate);
+      const current = Math.floor(eased * absTarget);
+      setCount(target < 0 ? -current : current);
+      if (progress < 1) frameId = requestAnimationFrame(step);
       else setCount(target);
     });
 
     return () => cancelAnimationFrame(frameId);
-  }, [inView, target, isNumeric, hasAnimated]);
+  }, [inView, target, isNumeric]);
 
-  return <>{isNumeric ? `${count}${suffix}` : value}</>;
+  if (!isNumeric) return <>{value}</>;
+  const absCount = Math.abs(count);
+  const sign = count < 0 ? "-" : "";
+  return <>{`${sign}${absCount}${suffix}`}</>;
 };
 
 const HeroSection = () => {
