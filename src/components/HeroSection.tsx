@@ -11,14 +11,17 @@ interface Stat {
 }
 
 const CounterValue = ({ value, inView }: { value: string; inView: boolean }) => {
-  const [count, setCount] = useState(0);
   const match = value.match(/^(\d+)(\+?)$/);
   const target = match ? parseInt(match[1]) : 0;
   const suffix = match ? match[2] : "";
   const isNumeric = !!match;
+  const [count, setCount] = useState(target);
+  const [hasAnimated, setHasAnimated] = useState(false);
 
   useEffect(() => {
-    if (!inView || !isNumeric) return;
+    if (!inView || !isNumeric || hasAnimated) return;
+    setHasAnimated(true);
+    setCount(0);
     const duration = 1400;
     let startTime: number | null = null;
     let frameId: number;
@@ -33,7 +36,7 @@ const CounterValue = ({ value, inView }: { value: string; inView: boolean }) => 
     });
 
     return () => cancelAnimationFrame(frameId);
-  }, [inView, target, isNumeric]);
+  }, [inView, target, isNumeric, hasAnimated]);
 
   return <>{isNumeric ? `${count}${suffix}` : value}</>;
 };
@@ -51,12 +54,12 @@ const HeroSection = () => {
   }, []);
 
   const stats: Stat[] = [
-    { value: "13+", label: t("Anos em TI", "Years in IT") },
-    { value: "12,6", label: t("Anos Fin. Market", "Years Fin. Market") },
+    { value: "12+", label: t("Anos em Infra", "Years in Infra") },
+    { value: "5",   label: t("Contas AWS (IaC)", "AWS Accounts (IaC)") },
     { value: "3",   label: t("Integrações M&A", "M&A Integrations") },
-    { value: "340+",label: t("Usuários Gerenciados", "Users Managed") },
+    { value: "140", label: t("Usuários Gerenciados", "Users Managed") },
     { value: "-52%", label: t("Economia AWS/mês", "AWS Monthly Savings") },
-    { value: "8",   label: t("Certificações", "Certifications") },
+    { value: "4",   label: t("Certificações", "Certifications") },
   ];
 
   return (
@@ -92,8 +95,8 @@ const HeroSection = () => {
           className="text-xl md:text-2xl text-muted-foreground font-light mb-4"
         >
           {t(
-            "Technology Leader | Infraestrutura · Cloud · Security Engineer",
-            "Technology Leader | Infrastructure · Cloud · Security Engineer"
+            "Cloud & DevOps Engineer | AWS · Terraform · IaC · CI/CD",
+            "Cloud & DevOps Engineer | AWS · Terraform · IaC · CI/CD"
           )}
         </motion.p>
 
@@ -103,8 +106,8 @@ const HeroSection = () => {
           className="text-sm text-muted-foreground/70 max-w-2xl mx-auto mb-6"
         >
           {t(
-            "2x AWS Certified · +13 anos em TI, 12,6 no mercado financeiro. De estagiário a Head de Tecnologia em gestoras de investimentos — liderando infraestrutura, cloud, segurança e automação com IA, com 3 integrações pós-M&A e reporte direto aos sócios.",
-            "2x AWS Certified · 13+ years in IT, 12.6 in the financial market. From intern to Head of Technology at investment management firms — leading infrastructure, cloud, security and AI automation, with 3 post-M&A integrations and direct report to partners."
+            "2x AWS Certified · Construí a esteira de IaC que controla 5 contas AWS — nenhum workload chegou em produção fora do pipeline. Cortei 52% da fatura AWS (~R$60K → ~R$29K/mês). 12+ anos em infraestrutura de produção, com 3 integrações pós-M&A e passagem por liderança de equipe com reporte direto aos sócios.",
+            "2x AWS Certified · Built the IaC pipeline that governs 5 AWS accounts — no workload reached production outside it. Cut the AWS bill by 52% (~US$12K → ~US$5.8K/mo). 12+ years in production infrastructure, with 3 post-M&A integrations and a track record leading teams with direct report to partners."
           )}
         </motion.p>
 

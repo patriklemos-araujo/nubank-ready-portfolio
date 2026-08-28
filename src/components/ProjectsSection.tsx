@@ -20,18 +20,18 @@ interface Project {
 const softwareProjects: Project[] = [
   {
     icon: TrendingDown,
-    titlePt: "Otimização de Custos AWS com Agente de IA",
-    titleEn: "AWS Cost Optimization with AI Agent",
+    titlePt: "Otimização de Custos AWS com Auditoria FinOps",
+    titleEn: "AWS Cost Optimization — FinOps Audit",
     company: "Jive Investments · 2026",
     descPt:
-      "Agente de IA aplicando o framework Well-Architected da AWS para identificar e eliminar desperdícios de custo em múltiplas contas. Reduziu a fatura mensal de ~R$60K para ~R$29K — economia de ~52% mantida de forma contínua e automatizada.",
+      "Auditoria recorrente de custos em 5 contas AWS, executada por mim com um prompt estruturado que avalia cada conta contra o Well-Architected Framework. Reduziu a fatura mensal de ~R$60K para ~R$29K (~US$12K → ~US$5,8K/mês) — economia de ~52% sustentada desde a primeira rodada.",
     descEn:
-      "AI agent applying the AWS Well-Architected framework to identify and eliminate cost waste across multiple accounts. Reduced monthly bill from ~R$60K to ~R$29K — a ~52% saving maintained continuously and automatically.",
-    tags: ["AI Agent", "Well-Architected", "AWS", "Cost Optimization"],
+      "Recurring cost audit across 5 AWS accounts, run by me using a structured prompt that evaluates each account against the Well-Architected Framework. Reduced the monthly bill from ~R$60K to ~R$29K (~US$12K → ~US$5.8K/mo) — a ~52% saving sustained since the first round.",
+    tags: ["FinOps", "Well-Architected", "AWS", "Cost Optimization"],
     highlight: true,
     metricValue: "-52%",
-    metricLabelPt: "de redução na fatura AWS/mês",
-    metricLabelEn: "reduction in monthly AWS bill",
+    metricLabelPt: "de redução na fatura AWS/mês (~US$70K/ano)",
+    metricLabelEn: "reduction in monthly AWS bill (~US$70K/yr)",
   },
   {
     icon: Database,
@@ -39,9 +39,9 @@ const softwareProjects: Project[] = [
     titleEn: "AI-Driven SharePoint Storage Optimization",
     company: "Jive Investments · 2026",
     descPt:
-      "Solução de IA para análise e otimização de armazenamento SharePoint — identificou e removeu arquivos obsoletos e duplicados, liberando ~3,8 TB. Evitou ~R$4,8K/mês em compras recorrentes de storage (~R$58K/ano).",
+      "Solução de IA para análise e otimização de armazenamento SharePoint — identificou e removeu arquivos obsoletos e duplicados, liberando ~3,8 TB de um parque de ~13 TB. Evitou ~R$4,8K/mês (~US$960/mês) em compras recorrentes de storage (~US$11K/ano).",
     descEn:
-      "AI solution for SharePoint storage analysis and optimization — identified and removed obsolete and duplicate files, freeing ~3.8 TB. Avoided ~R$4.8K/month in recurring storage purchases (~R$58K/year).",
+      "AI solution for SharePoint storage analysis and optimization — identified and removed obsolete and duplicate files, freeing ~3.8 TB out of ~13 TB. Avoided ~R$4.8K/month (~US$960/mo) in recurring storage purchases (~US$11K/yr).",
     tags: ["AI", "SharePoint", "Azure", "Storage Optimization"],
     highlight: true,
     metricValue: "3.8 TB",
@@ -244,8 +244,8 @@ const ProjectsSection = () => {
           </h2>
           <p className="text-muted-foreground max-w-xl">
             {t(
-              "Iniciativas de alto impacto ao longo de 12 anos — automação com IA, integrações M&A e modernização de infraestrutura.",
-              "High-impact initiatives across 12 years — AI automation, M&A integrations, and infrastructure modernization."
+              "Iniciativas de alto impacto ao longo de mais de uma década — FinOps, automação com IA, integrações M&A e modernização de infraestrutura.",
+              "High-impact initiatives across 12+ years — FinOps, AI automation, M&A integrations, and infrastructure modernization."
             )}
           </p>
         </motion.div>
