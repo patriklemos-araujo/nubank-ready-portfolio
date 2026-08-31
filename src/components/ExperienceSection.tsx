@@ -7,12 +7,12 @@ const ExperienceSection = () => {
 
   const companies = [
     {
-      name: "Jive Investments",
-      nameDetail: t("(JiveMauá)", "(JiveMauá)"),
-      duration: t("3 anos e 6 meses", "3 years & 6 months"),
+      name: "JiveMauá",
+      nameDetail: "",
+      duration: t("~3 anos e 6 meses", "~3 years & 6 months"),
       roles: [
         {
-          role: t("Coordenador de TI / Head de Tecnologia", "IT Coordinator / Head of Technology"),
+          role: t("Head de Tecnologia", "Head of Technology"),
           period: "Jan/2025 – Jul/2026",
           keyProject: null,
           highlights: [
@@ -25,8 +25,8 @@ const ExperienceSection = () => {
               "Scope: 125 users (peak of 340 post-merger in 2023) · 3 data centers · 2 clouds (Azure + AWS) · 13 vendors · 4 internal web apps"
             ),
             t(
-              "Liderança de equipe multidisciplinar de 4 profissionais com gestão de orçamento (headcount + G&A)",
-              "Leadership of a 4-member multidisciplinary team with budget management (headcount + G&A)"
+              "Liderança de equipe multidisciplinar de até 8 profissionais (3 ao final do ciclo, após reestruturação e ganho de eficiência operacional) com gestão de orçamento (headcount + G&A)",
+              "Leadership of a multidisciplinary team of up to 8 members (3 by end of cycle, after restructuring and operational efficiency gains) with budget management (headcount + G&A)"
             ),
             t(
               "Responsável pela postura de cybersegurança da empresa, com resultados apresentados diretamente aos sócios",
@@ -52,7 +52,7 @@ const ExperienceSection = () => {
         },
         {
           role: t("Coordenador de Infraestrutura", "Infrastructure Coordinator"),
-          period: t("Jun/2023 – Dez/2024", "Jun/2023 – Dec/2024"),
+          period: t("Mai/2023 – Dez/2024", "May/2023 – Dec/2024"),
           keyProject: null,
           highlights: [
             t(
@@ -79,7 +79,7 @@ const ExperienceSection = () => {
         },
         {
           role: t("Analista de Infraestrutura Sênior", "Senior Infrastructure Analyst"),
-          period: t("Jan/2023 – Jun/2023", "Jan/2023 – Jun/2023"),
+          period: t("Jan/2023 – Abr/2023", "Jan/2023 – Apr/2023"),
           keyProject: t(
             "Integração pós-M&A JiveMauá — fusão completa de infraestrutura, dados e fornecedores entre as duas empresas",
             "Post-M&A JiveMauá integration — full merger of infrastructure, data and vendors between both companies"
@@ -104,7 +104,7 @@ const ExperienceSection = () => {
       roles: [
         {
           role: t("Especialista / Gerente de Infraestrutura", "Infrastructure Specialist / Manager"),
-          period: "2022 – Jan/2023",
+          period: "Jan/2022 – Jan/2023",
           keyProject: t(
             "Criação de holding — cada fundo de investimento tornou-se empresa independente com infraestrutura e tenant Office 365 próprios, sem impacto na operação",
             "Holding creation — each investment fund became an independent company with its own infrastructure and Office 365 tenant, with zero business impact"
@@ -126,7 +126,7 @@ const ExperienceSection = () => {
         },
         {
           role: t("Analista de Infraestrutura Sênior", "Senior Infrastructure Analyst"),
-          period: "2020 – 2022",
+          period: t("Abr/2020 – Dez/2021", "Apr/2020 – Dec/2021"),
           keyProject: t(
             "Integração de infraestrutura pós-aquisição — consolidação completa de redes, servidores e segurança entre as empresas",
             "Post-acquisition infrastructure integration — full consolidation of networks, servers and security between companies"
@@ -139,6 +139,10 @@ const ExperienceSection = () => {
             t(
               "Segurança da informação: DR Test, Pentest, Phishing Simulation, Patch Management e gestão de ambiente DRP em Azure",
               "Information security: DR test, pentest, phishing simulation, patch management and DRP environment management in Azure"
+            ),
+            t(
+              "Promovido a Especialista / Gerente de Infraestrutura",
+              "Promoted to Infrastructure Specialist / Manager"
             ),
           ],
         },

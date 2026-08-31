@@ -167,7 +167,7 @@ const CertificationsSection = () => {
             </div>
             <div className="space-y-3">
               <div className="p-5 rounded-xl border border-border bg-card">
-                <h4 className="font-medium">{t("Redes de Computadores", "Computer Networking")}</h4>
+                <h4 className="font-medium">{t("Tecnólogo em Redes de Computadores", "Associate's Degree (Tecnólogo) in Computer Networks")}</h4>
                 <p className="text-sm text-muted-foreground">FIAP – São Paulo, SP • 2013–2014</p>
               </div>
               <div className="p-5 rounded-xl border border-border bg-card">

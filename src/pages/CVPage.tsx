@@ -87,16 +87,16 @@ const CVContent = () => {
 
   const companies = [
     {
-      name: "Jive Investments (JiveMauá)",
+      name: "JiveMauá",
       period: t("Jan/2023 – Presente · 3 anos e 3 meses", "Jan/2023 – Present · 3 years & 3 months"),
       roles: [
         {
-          title: t("Coordenador de TI / Head de Tecnologia", "IT Coordinator / Head of Technology"),
+          title: t("Head de Tecnologia", "Head of Technology"),
           period: t("Jan/2025 – Presente", "Jan/2025 – Present"),
           keyProject: null,
           bullets: [
             t("Responsável pela área completa de tecnologia: suporte, infraestrutura, segurança, desenvolvimento de software e engenharia de dados", "Responsible for the full technology area: support, infrastructure, security, software development and data engineering"),
-            t("Liderança de equipe multidisciplinar de 6 profissionais com gestão de orçamento (headcount + G&A) focada em eficiência de custos", "Leadership of a 6-member multidisciplinary team with budget management (headcount + G&A) focused on cost efficiency"),
+            t("Liderança de equipe multidisciplinar de até 8 profissionais (3 ao final do ciclo, após reestruturação e ganho de eficiência operacional) com gestão de orçamento (headcount + G&A)", "Leadership of a multidisciplinary team of up to 8 members (3 by end of cycle, after restructuring and operational efficiency gains) with budget management (headcount + G&A)"),
             t("Responsável pela postura de cybersegurança da empresa, com apresentação de resultados diretamente aos sócios", "Responsible for the company's cybersecurity posture, with results presented directly to the partners"),
             t("Conduz projetos internos em parceria com áreas de negócio e stakeholders estratégicos", "Drives internal projects in partnership with business areas and strategic stakeholders"),
             t("Escopo atual: 140 usuários · 3 CPDs · 2 clouds (Azure + AWS) · 13 fornecedores · 4 aplicações web internas", "Current scope: 140 users · 3 data centers · 2 clouds (Azure + AWS) · 13 vendors · 4 internal web apps"),
@@ -104,7 +104,7 @@ const CVContent = () => {
         },
         {
           title: t("Coordenador de Infraestrutura", "Infrastructure Coordinator"),
-          period: t("Jun/2023 – Dez/2024", "Jun/2023 – Dec/2024"),
+          period: t("Mai/2023 – Dez/2024", "May/2023 – Dec/2024"),
           keyProject: null,
           bullets: [
             t("Gestão de equipe de 4 profissionais nas áreas de suporte, infraestrutura e segurança da informação", "Management of a 4-member team across support, infrastructure and information security"),
@@ -115,7 +115,7 @@ const CVContent = () => {
         },
         {
           title: t("Analista de Infraestrutura Sênior", "Senior Infrastructure Analyst"),
-          period: t("Jan/2023 – Jun/2023", "Jan/2023 – Jun/2023"),
+          period: t("Jan/2023 – Abr/2023", "Jan/2023 – Apr/2023"),
           keyProject: t(
             "Integração pós-M&A JiveMauá — projeto completo de fusão de infraestrutura, fornecedores e dados entre as duas empresas",
             "Post-M&A JiveMauá integration — full infrastructure, vendor and data merger project between both companies"
@@ -133,7 +133,7 @@ const CVContent = () => {
       roles: [
         {
           title: t("Especialista / Gerente de Infraestrutura", "Infrastructure Specialist / Manager"),
-          period: "2022 – Jan/2023",
+          period: "Jan/2022 – Jan/2023",
           keyProject: t(
             "Separação completa de infraestrutura — cada fundo de investimento tornou-se uma empresa independente com ambiente de TI próprio",
             "Full infrastructure separation — each investment fund became an independent company with its own IT environment"
@@ -145,7 +145,7 @@ const CVContent = () => {
         },
         {
           title: t("Analista de Infraestrutura Sênior", "Senior Infrastructure Analyst"),
-          period: "2020 – 2022",
+          period: t("Abr/2020 – Dez/2021", "Apr/2020 – Dec/2021"),
           keyProject: t(
             "Integração de infraestrutura pós-aquisição de asset management pela NEO",
             "Post-acquisition infrastructure integration of asset management by NEO"
@@ -153,6 +153,7 @@ const CVContent = () => {
           bullets: [
             t("Consolidação de redes, servidores físicos e virtuais, switches L2/L3 e firewalls", "Consolidation of networks, physical and virtual servers, L2/L3 switches and firewalls"),
             t("Segurança da informação: DR Test, Pentest, Phishing Simulation, Patch Management e gestão de ambiente DRP em Azure", "Information security: DR Test, Pentest, Phishing Simulation, Patch Management and DRP environment management in Azure"),
+            t("Promovido a Especialista / Gerente de Infraestrutura", "Promoted to Infrastructure Specialist / Manager"),
           ],
         },
         {
@@ -330,7 +331,7 @@ const CVContent = () => {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px", marginTop: "4px" }}>
               <div>
                 <SectionTitle>{t("Formação", "Education")}</SectionTitle>
-                <p style={{ fontWeight: 600, color: "#1a1a1a" }}>{t("Redes de Computadores", "Computer Networking")}</p>
+                <p style={{ fontWeight: 600, color: "#1a1a1a" }}>{t("Tecnólogo em Redes de Computadores", "Associate's Degree (Tecnólogo) in Computer Networks")}</p>
                 <p style={{ color: "#555" }}>FIAP – São Paulo, SP · 2013–2014</p>
                 <p style={{ color: "#666", fontSize: "8.5pt", marginTop: "6px", fontWeight: 600 }}>{t("Cursos complementares:", "Additional courses:")}</p>
                 <ul style={{ paddingLeft: "14px", color: "#555", fontSize: "8.5pt" }}>

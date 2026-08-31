@@ -22,7 +22,7 @@ const softwareProjects: Project[] = [
     icon: TrendingDown,
     titlePt: "Otimização de Custos AWS com Auditoria FinOps",
     titleEn: "AWS Cost Optimization — FinOps Audit",
-    company: "Jive Investments · 2026",
+    company: "JiveMauá · 2026",
     descPt:
       "Auditoria recorrente de custos em 5 contas AWS, executada por mim com um prompt estruturado que avalia cada conta contra o Well-Architected Framework. Reduziu a fatura mensal de ~R$60K para ~R$29K (~US$12K → ~US$5,8K/mês) — economia de ~52% sustentada desde a primeira rodada.",
     descEn:
@@ -37,7 +37,7 @@ const softwareProjects: Project[] = [
     icon: Database,
     titlePt: "Otimização de Armazenamento SharePoint com IA",
     titleEn: "AI-Driven SharePoint Storage Optimization",
-    company: "Jive Investments · 2026",
+    company: "JiveMauá · 2026",
     descPt:
       "Solução de IA para análise e otimização de armazenamento SharePoint — identificou e removeu arquivos obsoletos e duplicados, liberando ~3,8 TB de um parque de ~13 TB. Evitou ~R$4,8K/mês (~US$960/mês) em compras recorrentes de storage (~US$11K/ano).",
     descEn:
@@ -52,7 +52,7 @@ const softwareProjects: Project[] = [
     icon: GitBranch,
     titlePt: "Padrão de Arquitetura IaC para Projetos de IA",
     titleEn: "IaC Architecture Standard for AI Projects",
-    company: "Jive Investments · 2026",
+    company: "JiveMauá · 2026",
     descPt:
       "Estabeleceu o padrão de arquitetura para todos os projetos de software e IA: AWS + Terraform + GitHub Actions, com remote state, OIDC federation e CI/CD com PR-gated pipelines — todos os novos projetos nascem nessa arquitetura.",
     descEn:
@@ -64,19 +64,19 @@ const softwareProjects: Project[] = [
     icon: Layers,
     titlePt: "Plataforma Interna de Gestão de TI",
     titleEn: "Internal IT Management Platform",
-    company: "Jive Investments · 2026",
+    company: "JiveMauá · 2026",
     descPt:
-      "Plataforma web interna para gestão de TI com módulos de Projetos, Gestão de Mudanças (GMUD) e e-mail integrado. Substituiu processos manuais em planilha e centralizou o controle operacional da área de TI.",
+      "Plataforma serverless na AWS (Lambda, DynamoDB, S3, API Gateway e Cognito), provisionada via IaC, para gestão da área de tecnologia. Entreguei pessoalmente os módulos de Projetos, Gestão de Mudanças (GMUD), relatórios e notificações por e-mail. Substituiu processos manuais em planilha e centralizou o controle operacional da área.",
     descEn:
-      "Internal web platform for IT management with modules for Projects, Change Management (GMUD) and integrated email. Replaced manual spreadsheet processes and centralized operational IT control.",
-    tags: ["Python", "AWS", "Internal Tools", "GMUD"],
+      "Serverless platform on AWS (Lambda, DynamoDB, S3, API Gateway and Cognito), provisioned via IaC, for technology area management. I personally delivered the Projects, Change Management (GMUD), reporting and email notification modules. Replaced manual spreadsheet processes and centralized operational control.",
+    tags: ["Lambda", "DynamoDB", "API Gateway", "Cognito", "Serverless", "IaC", "GMUD"],
     highlight: false,
   },
   {
     icon: Zap,
     titlePt: "Aplicação Serverless de Avaliação de Performance",
     titleEn: "Serverless Performance-Evaluation App",
-    company: "Jive Investments · 2026",
+    company: "JiveMauá · 2026",
     descPt:
       "Aplicação serverless para avaliação de performance construída sobre AWS Amplify, S3, DynamoDB e CloudFront. Arquitetura totalmente gerenciada com distribuição global via CDN e zero gestão de servidores.",
     descEn:
@@ -88,7 +88,7 @@ const softwareProjects: Project[] = [
     icon: Globe,
     titlePt: "Portal de Intranet Corporativa",
     titleEn: "Corporate Intranet Portal",
-    company: "Jive Investments · 2026",
+    company: "JiveMauá · 2026",
     descPt:
       "Portal de intranet corporativa com SSO integrado aos sistemas-core da empresa e hub de comunicação interna. Centralizou o acesso a sistemas e reduziu a fricção operacional para todos os usuários.",
     descEn:
@@ -103,18 +103,18 @@ const infraProjects: Project[] = [
     icon: Rocket,
     titlePt: "Migração de CPD & Redesign de Rede Redundante",
     titleEn: "Data Center Migration & Redundant Network Redesign",
-    company: "Jive Investments · 2026",
+    company: "JiveMauá · 2026",
     descPt:
-      "Durante o carnaval de 2026, migrou o CPD completo para um novo andar e modernizou toda a arquitetura de rede. Implementou par de switches core em IRF (dispositivo lógico único), uplinks de 10Gbps redundantes para cada switch de acesso e links de internet chegando em equipamentos distintos do core — eliminando qualquer ponto único de falha.",
+      "Durante o carnaval de 2026, consolidou 4 CPDs em 3, migrou o CPD completo para um novo andar e modernizou toda a arquitetura de rede. Implementou par de switches core em IRF (dispositivo lógico único), uplinks de 10Gbps redundantes para cada switch de acesso e links de internet chegando em equipamentos distintos do core — eliminando qualquer ponto único de falha.",
     descEn:
-      "During Carnival 2026, migrated the entire data center to a new floor and redesigned the full network architecture. Implemented an IRF core switch pair (acting as a single logical device), redundant 10Gbps uplinks to each access switch, and dual internet links terminating on separate core units — eliminating every single point of failure.",
+      "During Carnival 2026, consolidated 4 data centers into 3, migrated the entire data center to a new floor and redesigned the full network architecture. Implemented an IRF core switch pair (acting as a single logical device), redundant 10Gbps uplinks to each access switch, and dual internet links terminating on separate core units — eliminating every single point of failure.",
     tags: ["Network Architecture", "IRF", "Redundancy", "Data Center", "10Gbps"],
   },
   {
     icon: Rocket,
     titlePt: "Fusão de Infraestrutura M&A (JiveMauá)",
     titleEn: "Strategic M&A Infrastructure Merger (JiveMauá)",
-    company: "Jive Investments · 2023",
+    company: "JiveMauá · 2023",
     descPt:
       "Fusão completa de infraestrutura entre Jive e Mauá Capital: migração de dados entre servidores, consolidação de serviços e integração Office 365. Ambiente paralelo projetado para garantir zero downtime durante a transição. Escopo de 340 usuários — promovido a Coordenador em apenas 4 meses pela entrega do projeto.",
     descEn:
