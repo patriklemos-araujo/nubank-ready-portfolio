@@ -67,7 +67,7 @@ const HeroSection = () => {
     { value: "3",   label: t("Integrações M&A", "M&A Integrations") },
     { value: "340", label: t("Pico de Usuários", "Peak Users Managed") },
     { value: "-52%", label: t("Economia AWS/mês", "AWS Monthly Savings") },
-    { value: "7",   label: t("Certificações", "Certifications") },
+    { value: "8",   label: t("Certificações", "Certifications") },
   ];
 
   return (
@@ -114,8 +114,8 @@ const HeroSection = () => {
           className="text-sm text-muted-foreground/70 max-w-2xl mx-auto mb-6"
         >
           {t(
-            "2x AWS Certified · Construí a esteira de IaC que controla 5 contas AWS — nenhum workload chegou em produção fora do pipeline. Cortei 52% da fatura AWS (~R$60K → ~R$29K/mês). 12+ anos em infraestrutura de produção, com 3 integrações pós-M&A e passagem por liderança de equipe com reporte direto aos sócios.",
-            "2x AWS Certified · Built the IaC pipeline that governs 5 AWS accounts — no workload reached production outside it. Cut the AWS bill by 52% (~US$12K → ~US$5.8K/mo). 12+ years in production infrastructure, with 3 post-M&A integrations and a track record leading teams with direct report to partners."
+            "2x AWS Certified · HashiCorp Certified: Terraform Associate (004). Tenho mais de 12 anos de experiência em infraestrutura no setor financeiro. Criei um pipeline com Terraform e GitHub Actions para cinco contas AWS e reduzi a fatura mensal em 52%, de R$ 60 mil para R$ 29 mil.",
+            "2x AWS Certified · HashiCorp Certified: Terraform Associate (004). I have 12+ years of infrastructure experience in financial services. I built a Terraform and GitHub Actions pipeline for five AWS accounts and cut monthly AWS spend by 52%, from BRL 60,000 to BRL 29,000."
           )}
         </motion.p>
 
