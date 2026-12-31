@@ -4,13 +4,19 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const certs = [
   {
-    name: "AWS Solutions Architect",
+    name: "HashiCorp Certified: Terraform Associate (004)",
+    year: "2026",
+    tag: "IaC",
+    tagClass: "text-violet-400 bg-violet-400/10",
+  },
+  {
+    name: "AWS Certified Solutions Architect – Associate",
     year: "2026",
     tag: "Cloud",
     tagClass: "text-blue-400 bg-blue-400/10",
   },
   {
-    name: "AWS Cloud Practitioner",
+    name: "AWS Certified Cloud Practitioner",
     year: "2023",
     tag: "Cloud",
     tagClass: "text-blue-400 bg-blue-400/10",
@@ -48,12 +54,6 @@ const certs = [
 ];
 
 const certsInProgress = [
-  {
-    name: "HashiCorp Terraform Associate",
-    tag: "IaC",
-    tagClass: "text-amber-400 bg-amber-400/10",
-    status: "radar" as const,
-  },
   {
     name: "CKA · Certified Kubernetes Administrator",
     tag: "Kubernetes",
@@ -110,7 +110,7 @@ const CertificationsSection = () => {
                   className="flex items-center justify-between p-4 rounded-xl border border-border bg-card hover:border-primary/20 transition-colors gap-3"
                 >
                   <div className="flex flex-col gap-1 min-w-0">
-                    <span className="text-sm font-medium truncate">{c.name}</span>
+                    <span className="text-sm font-medium break-words">{c.name}</span>
                     <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full w-fit ${c.tagClass}`}>
                       {c.tag}
                     </span>
@@ -126,7 +126,7 @@ const CertificationsSection = () => {
                 <div className="flex items-center gap-2 mb-3">
                   <Clock className="w-3.5 h-3.5 text-amber-400" />
                   <span className="text-xs font-medium text-amber-400 uppercase tracking-wider">
-                    {t("Em andamento", "In Progress")}
+                    {t("No radar", "On my radar")}
                   </span>
                 </div>
                 <div className="space-y-2">
@@ -140,7 +140,7 @@ const CertificationsSection = () => {
                       className="flex items-center justify-between p-4 rounded-xl border border-dashed border-amber-400/30 bg-amber-400/5 gap-3"
                     >
                       <div className="flex flex-col gap-1 min-w-0">
-                        <span className="text-sm font-medium truncate text-foreground/80">{c.name}</span>
+                        <span className="text-sm font-medium break-words text-foreground/80">{c.name}</span>
                         <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full w-fit ${c.tagClass}`}>
                           {c.tag}
                         </span>

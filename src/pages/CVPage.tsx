@@ -182,8 +182,9 @@ const CVContent = () => {
   ];
 
   const certs = [
-    { name: "AWS Solutions Architect", year: "2026" },
-    { name: "AWS Cloud Practitioner", year: "2023" },
+    { name: "HashiCorp Certified: Terraform Associate (004)", year: "2026" },
+    { name: "AWS Certified Solutions Architect – Associate", year: "2026" },
+    { name: "AWS Certified Cloud Practitioner", year: "2023" },
     { name: "CompTIA Security+", year: "2022" },
     { name: "CompTIA Network+", year: "2020" },
     { name: "Ubiquiti Enterprise Wireless Admin", year: "2019" },
